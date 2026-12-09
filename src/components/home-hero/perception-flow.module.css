@@ -1,0 +1,12 @@
+.track { height: 435svh; }
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+
+.track { position:relative; }
+.philosophyAnchor,.foundersAnchor { position:absolute; left:0; pointer-events:none; }
+.philosophyAnchor { top:140svh; }
+.foundersAnchor { top:335svh; }
