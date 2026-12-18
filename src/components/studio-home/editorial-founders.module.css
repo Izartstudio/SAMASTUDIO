@@ -1,0 +1,29 @@
+.people{--pad:clamp(18px,2.2cqw,36px);position:absolute;left:calc((1440px - 100vw / var(--board-scale,1)) / 2);top:calc((900px - 100svh / var(--board-scale,1)) / 2);width:calc(100vw / var(--board-scale,1));height:calc(100svh / var(--board-scale,1));z-index:6;container-type:size;background:transparent;color:#f7f6f7;overflow:hidden;pointer-events:none;font-family:Studio Host,Arial,sans-serif}
+.grid{position:absolute;inset:0;z-index:2;pointer-events:none}
+.grid svg{display:block;width:100%;height:100%;fill:none;stroke:#191b1729;stroke-width:.7}
+.grid path{vector-effect:non-scaling-stroke}
+.mobileGrid{display:none!important}
+.title{position:absolute;left:var(--pad);right:0;top:calc(100% / 3 - 10cqw);font:500 8.6cqw/1.03 Studio Funnel,sans-serif;letter-spacing:-.055em;white-space:nowrap;z-index:3}
+.label{position:absolute;left:calc(80% + var(--pad));right:var(--pad);top:22%;font:500 10px/16px Studio Mono,monospace;letter-spacing:.045em;color:#9aae99}
+.portrait{position:absolute;top:calc(100% / 3);width:20%;height:calc(100% / 3);overflow:hidden;clip-path:inset(0 0 calc((1 - var(--portrait-reveal)) * 100%) 0)}
+.maitrayeePortrait{left:20%}.sidPortrait{left:60%}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.maitrayeePortrait img{object-position:50% 15%}
+.biography{position:absolute;top:calc(200% / 3 + var(--pad));width:calc(20% - var(--pad) * 2);color:#b0b3ab;font:400 clamp(12px,1.05cqw,16px)/1.65 Studio Host,sans-serif;letter-spacing:-.025em}
+.maitrayeeCopy{left:calc(20% + var(--pad))}.sidCopy{left:calc(60% + var(--pad))}
+.biography .role{font:500 9px/15px Studio Mono,monospace;letter-spacing:.045em;color:#9aae99}
+.biography h3{font:500 clamp(28px,2.5cqw,42px)/1.15 Studio Funnel,sans-serif;letter-spacing:-.04em;color:#f7f6f7;margin:14px 0 22px}
+@media(max-width:1100px) and (min-width:761px){.label{font-size:8px}.biography{font-size:13px}.biography .role{font-size:8px}}
+@media(max-width:760px){
+.people{left:0;top:0;width:100%;height:100%;--pad:18px}
+.desktopGrid{display:none!important}.mobileGrid{display:block!important}
+.title{left:var(--pad);top:calc(25% - 7cqw);right:12px;font-size:11cqw;line-height:1.1}
+.label{left:var(--pad);top:calc(25% - 48px);right:auto;font-size:7px;line-height:12px}
+.portrait{width:calc(100% / 3);height:25%}
+.maitrayeePortrait{left:0;top:25%}.sidPortrait{left:calc(200% / 3);top:50%}
+.maitrayeeCopy{left:var(--pad);top:calc(50% + var(--pad));width:calc(200% / 3 - var(--pad) * 2);padding-right:16px}
+.sidCopy{left:calc(100% / 3 + var(--pad));top:calc(75% + var(--pad));width:calc(200% / 3 - var(--pad) * 2)}
+.biography{font-size:11px;line-height:1.6}.biography .role{font-size:6px;line-height:10px}.biography h3{font-size:27px;margin:10px 0 14px}
+}
+@media(max-width:360px){.people{--pad:14px}.biography{font-size:10px}.biography h3{font-size:25px;margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){.portrait{clip-path:none}}

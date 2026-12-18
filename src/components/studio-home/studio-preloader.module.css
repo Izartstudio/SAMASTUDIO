@@ -1,0 +1,59 @@
+.preloader{position:absolute;left:calc((1440px - 100vw / var(--board-scale,1)) / 2);top:calc((900px - 100svh / var(--board-scale,1)) / 2);width:calc(100vw / var(--board-scale,1));height:calc(100svh / var(--board-scale,1));z-index:40;color:#191b17;pointer-events:none;overflow:hidden;container-type:size}
+.preloader[data-state=complete]{display:none}
+
+.corner{position:absolute;top:5%;left:5%;width:180px}
+.corner img{display:block;width:100%;height:auto;filter:brightness(0)}
+.identity{position:absolute;left:24%;top:50%;width:72%;transform:translateY(-50%);font:500 clamp(40px,7.7cqw,120px)/1.03 Studio Funnel,sans-serif;letter-spacing:-.065em}
+.row{position:relative;padding:0 0 .08em;overflow:hidden}
+.row:nth-child(2){margin-left:16%;color:#2D5F46}
+.row:nth-child(3){margin-left:4%}
+.row span{display:block;animation:word-arrive 1300ms cubic-bezier(.22,1,.36,1) both}
+.row:nth-child(2) span{animation-delay:140ms}
+.row:nth-child(3) span{animation-delay:280ms}
+.drawing{position:absolute;width:53%;height:76%;left:7%;top:12%;overflow:visible}
+.drawing path{stroke:#2D5F46;stroke-opacity:.16;stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:1900;stroke-dashoffset:1900;animation:draw 1900ms cubic-bezier(.4,0,.2,1) forwards}
+.bottom{position:absolute;bottom:5%;left:5%;right:5%;display:flex;align-items:center;gap:24px;font:400 11px/1.5 monospace;letter-spacing:.07em;color:#2D5F46}
+.rule{height:1px;flex:1;background:#2d5f4638;transform-origin:left;animation:rule-arrive 1900ms cubic-bezier(.4,0,.2,1) both}
+.preloader[data-state=playing] .identity{animation:type-leave 700ms cubic-bezier(.4,0,.2,1) both}
+.preloader[data-state=playing] .corner,.preloader[data-state=playing] .bottom,.preloader[data-state=playing] .drawing{animation:detail-leave 600ms ease both}
+@keyframes word-arrive{from{opacity:0;transform:translateY(110%)}to{opacity:1;transform:translateY(0)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes rule-arrive{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes type-leave{from{opacity:1;transform:translateY(-50%)}to{opacity:0;transform:translateY(calc(-50% - 24px))}}
+@keyframes detail-leave{to{opacity:0}}
+@media(max-width:760px){.preloader{left:0;top:0;width:100%;height:100%}.corner{width:140px;left:7%;top:5%}.identity{left:9%;width:88%;font-size:11.8cqw}.row:nth-child(2){margin-left:16%}.row:nth-child(3){margin-left:0}.drawing{width:88%;left:1%;height:58%;top:21%}.bottom{left:7%;right:7%;gap:14px;font-size:8px}.bottom>span:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){.preloader{display:none}}
+
+/* Match the hero photograph and its doorway cutout exactly; retain the stroke during the reveal. */
+.drawing{left:calc(50% - 352.8px);top:calc(50% - 254.33px);width:704.2px;height:545.84px}
+.drawing path{stroke-opacity:.36;stroke-dasharray:1;stroke-dashoffset:1}
+.mobileOutline{display:none}
+.preloader[data-state=playing] .drawing{animation:outline-release 2200ms ease both}
+@keyframes outline-release{0%,70%{opacity:1}100%{opacity:0}}
+@media(max-width:760px){.drawing{left:7%;top:27%;width:86%;height:49%}.desktopOutline{display:none}.mobileOutline{display:block}}
+
+.paper{position:absolute;inset:0;overflow:visible}
+.aperture{x:calc(50% - 352.8px);y:calc(50% - 254.33px);width:704.2px;height:545.84px}
+.imageReveal{clip-path:inset(100% 0 0 0)}
+.preloader[data-state=playing] .imageReveal{animation:fill-silhouette 1300ms cubic-bezier(.45,0,.2,1) 250ms both}
+.preloader[data-state=playing] .paper{animation:paper-recede 700ms ease 1550ms both}
+@keyframes fill-silhouette{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes paper-recede{from{opacity:1}to{opacity:0}}
+@media(max-width:760px){.aperture{x:7%;y:27%;width:86%;height:49%}}
+
+/* The loader headline occupies the hero headline's exact place and size. */
+.identity{left:calc(50% - 53px);top:calc(50% - 309px);width:max-content;max-width:none;transform:none;white-space:nowrap;font:500 32px/36px Studio Funnel,sans-serif;letter-spacing:-.015em}
+.row{display:inline-block;padding:0;vertical-align:top;overflow:visible}
+.row:nth-child(2),.row:nth-child(3){margin-left:0;color:inherit}
+.row span{animation:word-float 1400ms cubic-bezier(.22,1,.36,1) both}
+.row:nth-child(2) span{animation-delay:120ms}
+.row:nth-child(3) span{animation-delay:240ms}
+.preloader[data-state=playing] .identity{animation:headline-handoff 1650ms ease both}
+@keyframes word-float{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes headline-handoff{0%,55%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@media(max-width:760px){.identity{left:7%;top:19%;width:max-content;font-size:clamp(20px,5.3vw,32px);line-height:1.15;letter-spacing:-.035em}.row:nth-child(2),.row:nth-child(3){margin-left:0}}
+
+/* Same inset and dimensions as the wordmark inside the hero navigation. */
+.corner{left:28px;top:28px;width:105px;height:16px}
+.corner img{width:105px;height:16px}
+@media(max-width:760px){.corner{left:28px;top:27px;width:105px;height:16px}}

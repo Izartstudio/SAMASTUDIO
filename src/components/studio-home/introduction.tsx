@@ -4,14 +4,14 @@ import type { CSSProperties } from 'react';
 import { mix, phase } from './scroll-story';
 import s from './studio-home.module.css';
 
-function Introduction({ scroll }: { scroll: number }) {
+function Introduction({ scroll, continuousEntrance = false }: { scroll: number; continuousEntrance?: boolean }) {
   const straighten = phase(scroll, 15, 55);
   const lift = phase(scroll, 80, 45);
   const settle = phase(scroll, 135, 45);
   const leave = 1 - phase(scroll, 235, 35);
   const headline = phase(scroll, 15, 55);
   return <section aria-label="Introduction" className={s.introduction}>
-    <h1 className={s.headline} style={{ opacity: 1 - headline, transform: `translateY(${-headline * 36}px)` }}><span className={s.headlineReveal}>spaces for the years ahead.</span></h1>
+    <h1 className={s.headline} style={{ opacity: 1 - headline, transform: `translateY(${-headline * 36}px)` }}><span className={s.headlineReveal}>{continuousEntrance ? <>{['spaces', 'for', 'the', 'years', 'ahead.'].map((word, index) => <span key={word}>{index > 0 ? ' ' : ''}<span className={s.loadingWord} style={{ '--word-index': index } as CSSProperties}><span className={s.wordMeasure}>{word}</span>{Array.from({ length: 40 }, (_, band) => <span aria-hidden="true" className={s.wordBand} key={band} style={{ '--band': band } as CSSProperties}>{word}</span>)}</span></span>)}</> : 'spaces for the years ahead.'}</span></h1>
     <div className={s.photo} style={{ clipPath: `polygon(${mix(28.15, 0, straighten)}% 0,100% 0,100% ${100 - lift * 100}%,0 ${100 - lift * 100}%)`, visibility: lift === 1 ? 'hidden' : 'visible' }}>
       <img src="/studio/hero.jpg" alt="A timber-lined corridor, ochre walls and a sculptural black lamp in a SAMA studio residence" width="819" height="634" fetchPriority="high" />
     </div>

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 type Entrance = 'pending' | 'playing' | 'complete';
 
-export function useEntrance() {
+export function useEntrance(minimumDuration = 1050) {
   const [entrance, setEntrance] = useState<Entrance>('pending');
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -29,7 +29,7 @@ export function useEntrance() {
       image.src = '/studio/hero.jpg';
       const assets = Promise.allSettled([document.fonts.ready, image.decode()]);
       const bounded = new Promise(resolve => timers.push(setTimeout(resolve, 1600)));
-      const drawing = new Promise(resolve => timers.push(setTimeout(resolve, 1050)));
+      const drawing = new Promise(resolve => timers.push(setTimeout(resolve, minimumDuration)));
       void Promise.all([Promise.race([assets, bounded]), drawing]).then(() => {
         if (cancelled || finished) return;
         frame = requestAnimationFrame(() => {
@@ -56,6 +56,6 @@ export function useEntrance() {
       document.removeEventListener('visibilitychange', onVisibility);
       motion.removeEventListener('change', onMotion);
     };
-  }, []);
+  }, [minimumDuration]);
   return entrance;
 }

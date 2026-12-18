@@ -5,16 +5,16 @@ export function calmPhase(scroll: number, start: number, duration: number) {
   return t * t * t * (t * (t * 6 - 15) + 10);
 }
 
-export function foundersScene(scroll: number) {
+export function foundersScene(scroll: number, connected = false) {
   return {
     departure: calmPhase(scroll, foundersTiming.start, 65),
     retract: calmPhase(scroll, foundersTiming.start + 10, 75),
     grid: calmPhase(scroll, foundersTiming.grid, 120),
     middle: calmPhase(scroll, foundersTiming.grid + 15, 105),
-    maitrayee: calmPhase(scroll, foundersTiming.portraits, 90) * (1 - calmPhase(scroll, 1800, 75)),
-    sid: calmPhase(scroll, foundersTiming.portraits + 25, 90) * (1 - calmPhase(scroll, 1810, 75)),
-    maitrayeeText: calmPhase(scroll, 1665, 65) * (1 - calmPhase(scroll, 1800, 55)),
-    sidText: calmPhase(scroll, 1680, 65) * (1 - calmPhase(scroll, 1810, 55)),
+    maitrayee: calmPhase(scroll, connected ? 1515 : foundersTiming.portraits, 90) * (1 - calmPhase(scroll, 1800, 75)),
+    sid: calmPhase(scroll, connected ? 1515 : foundersTiming.portraits + 25, 90) * (1 - calmPhase(scroll, 1810, 75)),
+    maitrayeeText: calmPhase(scroll, connected ? 1580 : 1665, 65) * (1 - calmPhase(scroll, 1800, 55)),
+    sidText: calmPhase(scroll, connected ? 1580 : 1680, 65) * (1 - calmPhase(scroll, 1810, 55)),
   };
 }
 

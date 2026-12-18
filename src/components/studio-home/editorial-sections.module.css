@@ -1,0 +1,129 @@
+/* These two chapters use the existing board and scroll clock. */
+.viewport{--edge-x:calc((1440px - 100vw / var(--board-scale,1)) / 2);--edge-y:calc((900px - 100svh / var(--board-scale,1)) / 2);position:absolute;left:var(--edge-x);top:var(--edge-y);width:calc(100vw / var(--board-scale,1));height:calc(100svh / var(--board-scale,1));overflow:hidden;z-index:5;pointer-events:none;font-family:Studio Host,Arial,sans-serif}
+.viewport img{display:block;width:100%;height:100%;object-fit:cover}.mono{font:500 11px/16px Studio Mono,monospace;letter-spacing:.035em;text-transform:uppercase}.projectPortal{--portal-left:calc((229px - var(--edge-x)) * (1 - var(--open)));--portal-top:calc((309px - var(--edge-y)) * (1 - var(--open)));--portal-right:calc((100vw / var(--board-scale,1) + var(--edge-x) - 507px) * (1 - var(--open)));--portal-bottom:calc((100svh / var(--board-scale,1) + var(--edge-y) - 501px) * (1 - var(--open)));clip-path:polygon(calc(var(--portal-left) + 45px * (1 - var(--open))) var(--portal-top),calc(100% - var(--portal-right)) var(--portal-top),calc(100% - var(--portal-right)) calc(100% - var(--portal-bottom)),var(--portal-left) calc(100% - var(--portal-bottom)));background:#0d0d0d}
+.projectFlow{position:absolute;inset:0;will-change:transform}.spread{position:absolute;inset:0;bottom:auto;height:100%;overflow:hidden;background:#0d0d0d;color:#fff}.spreadPhoto{position:absolute;inset:0;object-position:50% 52%;will-change:transform}.photoShade{position:absolute;inset:0;background:linear-gradient(180deg,#0004,transparent 35%,#0003 50%,#000b)}.spreadLabel{position:absolute;left:8%;top:14%;z-index:2}.photoGrid,.paperGrid,.processGrid{position:absolute;inset:0;pointer-events:none}.photoGrid i,.paperGrid i,.processGrid i{position:absolute;top:0;bottom:0;width:1px;background:#fff2}.photoGrid i:nth-child(1),.paperGrid i:nth-child(1),.processGrid i:nth-child(1){left:8%}.photoGrid i:nth-child(2),.paperGrid i:nth-child(2),.processGrid i:nth-child(2){left:52%}.photoGrid i:nth-child(3),.paperGrid i:nth-child(3),.processGrid i:nth-child(3){left:92%}.photoGrid::after{content:'';position:absolute;left:8%;right:8%;bottom:14%;height:1px;background:#fff3}
+.projectCaption{position:absolute;left:8%;bottom:18%;width:36%;z-index:2;pointer-events:auto}.projectCaption>.mono{display:flex;gap:35px;color:#ffffffb3;margin-bottom:18px}.projectCaption>button:not(.viewWork){display:flex;align-items:center;gap:50px;justify-content:space-between;width:100%;padding:0;border:0;background:none;text-align:left}.projectCaption h3{margin:0;font:500 clamp(36px,3.8vw,64px)/1.05 Studio Funnel,sans-serif;letter-spacing:-.035em}.projectCaption button>span{font:400 32px/1 Studio Host,sans-serif}.description{max-width:35ch;font:400 16px/22px Studio Host,sans-serif;letter-spacing:-.025em;margin-top:24px!important;color:#ffffffbf}.viewWork{font:500 11px/16px Studio Mono,monospace;letter-spacing:.03em;margin-top:26px;border:0;border-bottom:1px solid currentColor;padding:0 0 7px;background:none}.edgeNote{position:absolute;right:8%;bottom:18%;font:500 11px/16px Studio Mono,monospace;writing-mode:vertical-rl;letter-spacing:.04em}.paperSpread{background:#f5f4ef;color:#191819}.paperGrid i{background:#19181919}.editorialTitle{position:absolute;top:23%;left:8%;font:500 62px/1.02 Studio Funnel,sans-serif;letter-spacing:-.045em;z-index:2}.editorialTitle span{color:#2D5F46}.twinImage{position:absolute;left:52%;right:8%;top:14%;bottom:14%;clip-path:polygon(15% 0,100% 0,100% 100%,0 100%)}.twinImage img{object-position:52% 50%}.paperSpread .projectCaption{bottom:19%;width:34%}.paperSpread .projectCaption h3{font-size:32px}.paperSpread .projectCaption>.mono{color:#73746c}.paperSpread .description{color:#5c5e57}.surveyCross{position:absolute;left:calc(52% - 10px);bottom:calc(14% - 10px);font:400 24px/20px Studio Mono,monospace;color:#2D5F46}.ruyaTitle{position:absolute;left:8%;top:20%;font:500 68px/1.02 Studio Funnel,sans-serif;letter-spacing:-.045em;mix-blend-mode:difference;color:white}.ruyaNotch{position:absolute;left:52%;right:0;top:57%;bottom:0;background:#f5f4ef;color:#191819}.ruyaNotch .projectCaption{left:8%;right:16%;top:12%;bottom:auto;width:auto}.ruyaNotch .projectCaption h3{font-size:38px}.ruyaNotch .projectCaption>.mono{color:#73746c;font-size:10px;margin-bottom:12px}.ruyaNotch .description{color:#5c5e57;margin-top:18px!important}.ruyaNotch .viewWork{margin-top:20px}.ruyaRule{position:absolute;left:52%;top:0;height:57%;width:1px;background:#fff3}.kashiContent{position:absolute;inset:0}.nextChapter{position:absolute;left:59%;top:64%;font:500 34px/1.15 Studio Funnel,sans-serif;letter-spacing:-.02em}.nextChapter span{color:#fff9}.nextChapter b{display:block;margin-top:28px;font:400 26px Studio Host,sans-serif}
+.process{z-index:6;background:var(--paper);color:var(--process-ink);will-change:transform}.processGrid i{background:color-mix(in srgb,var(--process-ink) 12%,transparent)}.processImage{position:absolute;top:0;bottom:0;right:0;width:calc(100% - 48% * var(--settle));overflow:hidden;clip-path:polygon(calc(12% * var(--settle)) 0,100% 0,100% 100%,60% 100%,60% calc(100% - 22% * var(--settle)),0 calc(100% - 22% * var(--settle)))}.processPhoto{position:absolute;inset:0;object-position:50% 52%;will-change:opacity}.processShade{position:absolute;inset:0;background:#0001}.imageCoordinate{position:absolute;right:8%;top:14%;font:500 10px/16px Studio Mono,monospace;color:#fff;letter-spacing:.04em}.processHeading{position:absolute;left:8%;top:14%;width:38%}.processHeading>.mono{color:var(--process-accent)}.processHeading h2{font:500 38px/1.12 Studio Funnel,sans-serif;letter-spacing:-.025em;margin-top:22px!important}.processSteps{position:absolute;left:8%;width:34%;top:36%;bottom:15%;display:flex;flex-direction:column}.processStep{position:relative;padding:16px 0 14px;border-top:1px solid color-mix(in srgb,var(--process-ink) 17%,transparent)}.stepRule{position:absolute;top:-1px;left:0;right:0;height:1px;background:var(--process-accent);transform:scaleX(var(--weight));transform-origin:left}.stepHeading{display:flex;align-items:center;gap:18px;opacity:calc(.4 + var(--weight) * .6)}.stepNumber{font:500 11px/16px Studio Mono,monospace;color:var(--process-accent)}.stepHeading h3{font:500 23px/28px Studio Funnel,sans-serif;letter-spacing:-.015em;margin:0}.stepCross{font:400 18px Studio Mono,monospace;margin-left:auto;color:var(--process-accent)}.stepCopy{display:grid;opacity:var(--weight)}.stepCopy>div{min-height:0;overflow:hidden}.stepCopy p{font:400 15px/21px Studio Host,sans-serif;color:var(--process-muted);max-width:31ch;padding:14px 0 0 35px;letter-spacing:-.02em}.stepLabel{display:block;font:500 8px/12px Studio Mono,monospace;letter-spacing:.05em;color:var(--process-accent);padding:12px 0 8px 35px}.processFoot{position:absolute;left:60%;right:8%;bottom:13%;display:flex;gap:26px;align-items:start;color:var(--process-muted)}.processFoot>.mono{font-size:10px;color:var(--process-accent)}.processFoot>p{font:400 13px/18px Studio Host,sans-serif}.footCross{margin-left:auto;font:400 24px Studio Mono,monospace;color:var(--process-accent)}
+.preview{width:min(1000px,90vw);max-height:90svh;padding:24px;border:1px solid #ffffff30;background:#f5f4ef;color:#191819;pointer-events:auto}.preview::backdrop{background:#000c;backdrop-filter:blur(10px)}.previewTop{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:20px}.previewTop button{background:none;border:0;color:inherit;font:500 12px Studio Mono,monospace;cursor:pointer}.preview>img{display:block;width:100%;height:auto;max-height:65svh;object-fit:contain}.previewCaption{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:20px}.previewCaption h2{margin:0;font:500 30px/34px Studio Funnel,sans-serif}.previewCaption p{font:400 14px/20px Studio Host,sans-serif;color:#5c5e57}
+@media(max-width:760px){
+.viewport{--edge-x:0px;--edge-y:0px;left:0;top:0;width:100%;height:100%}.projectPortal{--portal-left:calc(7% * (1 - var(--open)));--portal-top:calc(29% * (1 - var(--open)));--portal-right:calc(18% * (1 - var(--open)));--portal-bottom:calc(45% * (1 - var(--open)))}.mono{font-size:8px;line-height:12px}.spreadLabel{left:7%;top:15%}.projectCaption{left:7%;bottom:17%;width:75%}.projectCaption h3{font-size:37px;line-height:1.1}.projectCaption>.mono{font-size:9px;margin-bottom:15px}.projectCaption button>span{font-size:24px}.description{font-size:13px;line-height:18px;margin-top:18px!important;max-width:30ch}.viewWork{font-size:9px;line-height:14px;margin-top:20px}.photoGrid i:nth-child(1),.paperGrid i:nth-child(1),.processGrid i:nth-child(1){left:7%}.photoGrid i:nth-child(2),.paperGrid i:nth-child(2),.processGrid i:nth-child(2){left:52%}.photoGrid i:nth-child(3),.paperGrid i:nth-child(3),.processGrid i:nth-child(3){left:93%}.photoGrid::after{left:7%;right:7%;bottom:13%}.edgeNote{right:7%;bottom:18%;font-size:8px}.editorialTitle{left:7%;top:19%;font-size:38px;line-height:1.05}.twinImage{left:30%;right:0;top:32%;bottom:25%;clip-path:polygon(15% 0,100% 0,100% 100%,0 100%)}.paperSpread .projectCaption{left:7%;bottom:13%;width:67%}.paperSpread .projectCaption h3{font-size:26px}.paperSpread .projectCaption>.mono{margin-bottom:8px;font-size:8px}.paperSpread .description{font-size:11px;line-height:15px;margin-top:10px!important;max-width:33ch}.paperSpread .viewWork{margin-top:12px;font-size:8px}.surveyCross{left:calc(30% - 8px);bottom:calc(25% - 8px);font-size:18px}.ruyaTitle{top:22%;left:7%;font-size:39px}.ruyaNotch{left:26%;top:57%}.ruyaNotch .projectCaption{left:10%;right:9%;top:9%;width:auto}.ruyaNotch .projectCaption h3{font-size:28px}.ruyaNotch .projectCaption>.mono{font-size:7px;margin-bottom:10px}.ruyaNotch .description{font-size:11px;line-height:16px;margin-top:12px!important}.ruyaNotch .viewWork{font-size:8px;margin-top:12px}.ruyaRule{left:26%;height:57%}.nextChapter{left:7%;top:25%;font-size:26px}.nextChapter b{margin-top:18px;font-size:20px}.kashi .projectCaption{bottom:18%}.processImage{width:100%;height:calc(100% - 56% * var(--settle));bottom:auto;clip-path:polygon(calc(12% * var(--settle)) 0,100% 0,100% 100%,60% 100%,60% calc(100% - 20% * var(--settle)),0 calc(100% - 20% * var(--settle)))}.imageCoordinate{top:25%;right:7%;font-size:8px}.processHeading{left:7%;top:42%;width:86%}.processHeading>.mono{font-size:8px;line-height:12px}.processHeading h2{font-size:24px;line-height:27px;margin-top:9px!important}.processSteps{left:7%;top:55%;width:86%;bottom:12%}.processStep{padding:10px 0 8px}.stepHeading{gap:13px}.stepNumber{font-size:9px;line-height:12px}.stepHeading h3{font-size:17px;line-height:20px}.stepCross{font-size:15px}.stepCopy p{font-size:11px;line-height:15px;max-width:35ch;padding:9px 0 0 26px}.stepLabel{font-size:6px;line-height:9px;padding:7px 0 3px 26px}.processFoot{display:none}.preview{padding:16px;width:92vw}.previewTop .mono{font-size:8px}.previewCaption{grid-template-columns:1fr;gap:12px}.previewCaption h2{font-size:26px;line-height:30px}.previewCaption p{font-size:12px;line-height:18px}}
+@media(prefers-reduced-motion:reduce){.spreadPhoto,.projectFlow,.process,.processPhoto{will-change:auto}}
+
+/* One pinned canvas. Only the project surfaces blend; the grid never travels. */
+.projectFlow{transform:none;will-change:auto}
+.spread{top:0;isolation:isolate;will-change:opacity}
+.spread .projectCaption,.spread>.spreadLabel,.editorialTitle,.ruyaTitle,.nextChapter,.edgeNote,.surveyCross{opacity:var(--content,1)}
+.spread .projectCaption,.editorialTitle,.ruyaTitle{transform:translate3d(0,calc((1 - var(--content,1)) * 12px),0)}
+.projectIndex{position:absolute;z-index:8;right:8%;top:14%;display:flex;gap:12px;font:500 11px/16px Studio Mono,monospace;letter-spacing:.035em;color:#fff;pointer-events:none}
+.projectIndexLight{color:#191819}
+.numberWindow{height:16px;overflow:hidden;display:block}
+.numberRoll{display:flex;flex-direction:column;will-change:transform}
+.numberRoll>span{height:16px;flex-shrink:0;display:block}
+.processImage{opacity:calc(1 - var(--departure,0))}
+@media(max-width:760px){.projectIndex{right:7%;top:15%;font-size:8px;gap:8px}}
+@media(prefers-reduced-motion:reduce){.spread,.numberRoll{will-change:auto}.spread .projectCaption,.editorialTitle,.ruyaTitle{transform:none}}
+
+/* The process drawing converges on the existing People rails before release. */
+.joiningGrid{position:absolute;inset:0;pointer-events:none;color:var(--process-ink)}
+.joiningRail{position:absolute;top:0;bottom:0;width:1px;background:currentColor;opacity:.16}
+.joiningGrid .joiningRail{background:color-mix(in srgb,currentColor 18%,transparent)}
+.joiningRow{position:absolute;left:calc(-1 * var(--edge-x));width:1440px;height:1px;background:color-mix(in srgb,currentColor 25%,transparent)}
+.stepCounter{display:flex;gap:9px;line-height:16px}
+@media(max-width:760px){
+.joiningGrid .joiningRail{left:var(--mobile-rail)!important}
+.joiningGrid .joiningRail:nth-child(5){display:none}
+.joiningRow{display:none}
+}
+
+/* A single moving picture plane makes both the filled and open areas continuous. */
+.projectPortal{background:var(--project-surface,#0d0d0d)}
+.sharedProjectFrame{position:absolute;z-index:0;left:calc(8% * var(--frame));top:calc(14% * var(--frame));width:calc(100% - 56% * var(--frame));height:calc(100% - 28% * var(--frame));overflow:hidden;clip-path:polygon(calc(15% * var(--frame)) 0,100% 0,100% 100%,0 100%);will-change:left,top,width,height,clip-path}
+.sharedProjectFrame img{position:absolute;inset:0;object-position:50% 52%;will-change:transform;max-width:none}
+.projectFlow{z-index:1;pointer-events:none}
+.projectFlow .spread{background:transparent!important}
+.paperSpread .editorialTitle{left:60%;top:23%;width:32%;font-size:52px}
+.paperSpread .projectCaption{left:60%;width:32%;bottom:23%}
+.paperSpread .surveyCross{left:calc(52% - 10px)}
+.ruyaNotch{left:calc(60% - 8% * var(--third));top:calc(14% + 43% * var(--third));bottom:0}
+@media(max-width:760px){
+.sharedProjectFrame{left:0;top:calc(32% * var(--frame));width:calc(100% - 30% * var(--frame));height:calc(100% - 57% * var(--frame))}
+.paperSpread .editorialTitle{left:7%;top:19%;width:86%;font-size:38px}
+.paperSpread .projectCaption{left:7%;width:67%;bottom:13%}
+.paperSpread .surveyCross{left:calc(70% - 8px)}
+.ruyaNotch{left:26%;top:57%}
+}
+@media(prefers-reduced-motion:reduce){.sharedProjectFrame,.sharedProjectFrame img{will-change:auto}}
+
+.sharedProjectVoid{position:absolute;z-index:1;left:var(--void-left);top:var(--void-top);right:0;bottom:0;opacity:var(--void-opacity);background:#f5f4ef;pointer-events:none;will-change:left,top}
+.projectFlow{z-index:2}
+.ruyaNotch{background:transparent}
+@media(max-width:760px){.sharedProjectVoid{left:var(--mobile-void-left);top:calc(32% + 25% * var(--third))}}
+@media(prefers-reduced-motion:reduce){.sharedProjectVoid{will-change:auto}}
+
+/* Pointer and keyboard exploration complement the scroll sequence. */
+.sharedProjectFrame{pointer-events:auto;border:0;padding:0;background:none;cursor:pointer;text-align:left}
+.frameHoverCue{position:absolute;right:24px;bottom:24px;display:flex;gap:18px;padding:0 0 6px;background:none;color:#fff;mix-blend-mode:difference;border-bottom:1px solid currentColor;font:500 10px/16px Studio Mono,monospace;letter-spacing:.03em;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .35s}
+.sharedProjectFrame:is(:hover,:focus-visible) .frameHoverCue{opacity:1;transform:none}
+.sharedProjectFrame:focus-visible{outline:2px solid #2D5F46;outline-offset:-4px}
+.processSteps{pointer-events:auto}
+.stepHeading h3 button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.stepHeading h3 button:focus-visible{outline:1px solid var(--process-accent);outline-offset:6px}
+.processStep:hover .stepCross{transform:rotate(90deg)}
+.stepCross{transition:transform .35s}
+.process[data-preview=true]{transition:background-color .55s,color .55s}
+.process[data-preview=true] .processPhoto{transition:opacity .55s ease,transform .7s ease}
+.process[data-preview=true] .stepCopy{transition:grid-template-rows .45s ease,opacity .45s ease}
+.process[data-preview=true] .stepHeading{transition:opacity .45s ease}
+.process[data-preview=true] .stepRule{transition:transform .45s ease}
+@media(hover:none){.frameHoverCue{opacity:1;transform:none;padding:0 0 5px;font-size:8px;right:18px;bottom:18px}}
+@media(prefers-reduced-motion:reduce){.frameHoverCue,.stepCross,.process[data-preview=true],.process[data-preview=true] .processPhoto,.process[data-preview=true] .stepCopy,.process[data-preview=true] .stepHeading,.process[data-preview=true] .stepRule{transition:none}}
+
+/* Opening a project extends the image into a full-bleed editorial view. */
+.preview{position:fixed;inset:0;width:100vw;max-width:none;height:100svh;max-height:none;margin:0;padding:0;border:0;background:#0d0d0d;color:#f7f6f7;overflow:hidden}
+.preview::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0007,transparent 30%,#0003 50%,#000d);pointer-events:none}
+.preview>img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover}
+.previewTop{position:absolute;left:8%;right:8%;top:5%;z-index:2;margin:0}
+.previewTop button{padding:7px 0;border-bottom:1px solid #ffffff70}
+.previewCaption{position:absolute;left:8%;right:8%;bottom:12%;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:8%;margin:0;padding-top:24px;border-top:1px solid #ffffff40;align-items:end}
+.previewCaption h2{font:500 clamp(40px,5vw,76px)/1.05 Studio Funnel,sans-serif;letter-spacing:-.035em}
+.previewCaption p{max-width:35ch;color:#ffffffb3;font-size:15px;line-height:22px}
+@media(max-width:760px){.previewTop{left:7%;right:7%;top:24px}.previewCaption{left:7%;right:7%;bottom:12%;grid-template-columns:1fr;gap:20px;padding-top:18px}.previewCaption h2{font-size:40px}.previewCaption p{font-size:13px;line-height:19px;max-width:31ch}}
+
+/* The image itself opens from the page; the top layer adds no separate backdrop. */
+.preview{background:transparent;overscroll-behavior:contain}
+.preview::backdrop{background:transparent;backdrop-filter:none}
+.preview::before{display:none}
+.previewImage{position:absolute;inset:0;overflow:hidden;background:#0d0d0d;will-change:left,top,width,height,clip-path}
+.previewImage img{display:block;width:100%;height:100%;max-height:none;object-fit:cover;object-position:50% 52%}
+.previewImage::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0007,transparent 30%,#0003 50%,#000d);opacity:0;transition:opacity .3s ease}
+.previewTop,.previewCaption{opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s ease,transform .35s ease}
+.preview[data-state=expanded] .previewTop,.preview[data-state=expanded] .previewCaption{opacity:1;pointer-events:auto;transform:none}
+.preview[data-state=expanded] .previewImage::after{opacity:1}
+@media(prefers-reduced-motion:reduce){.previewImage{will-change:auto}.previewTop,.previewCaption,.previewImage::after{transition:none}}
+
+.previewImage img{position:absolute;inset:0;max-width:none}
+
+/* Expertise resolves onto the same rails as the light People section. */
+.joiningRow{left:0;width:100%;top:var(--join-row)}
+@media(max-width:760px){.process .joiningRow{display:block;top:var(--mobile-join-row)}}
+/* Keep the process list inside a grid cell, without a second set of rails. */
+.processHeading{left:2.2%;width:37.8%}
+.processSteps{left:calc(20% + 24px);width:calc(20% - 48px);top:calc(100% / 3 + 24px)}
+.processStep{border-top:0;padding:16px 0 18px}
+.stepRule{width:36px;right:auto;height:1px}
+.stepHeading{gap:12px}.stepHeading h3{font-size:20px;line-height:25px}
+.stepCopy p{padding-left:0;line-height:22px}.stepLabel{padding-left:0}
+.processImage{width:calc(100% - 60% * var(--settle))}
+@media(max-width:760px){.processHeading{left:7%;width:86%}.processSteps{left:7%;width:86%;top:55%}.processStep{padding:10px 0 8px}.stepHeading h3{font-size:17px;line-height:20px}.stepCopy p{font-size:11px;line-height:15px}.processImage{width:100%}}
+.process{container-type:size;--section-pad:clamp(18px,2.2cqw,36px)}
+.processHeading{left:var(--section-pad);width:calc(40% - var(--section-pad) * 2)}
+.processSteps{left:calc(20% + var(--section-pad));width:calc(20% - var(--section-pad) * 2);top:calc(100% / 3 + var(--section-pad))}
+.processStep{flex-shrink:0}
+.processFoot{left:calc(60% + var(--section-pad));right:var(--section-pad)}
+@media(max-width:760px){.processHeading{left:7%;width:86%}.processSteps{left:7%;width:86%;top:55%}}
+/* Fixed step slots; the selected copy occupies the neighboring lower cell. */
+.processStep{position:static;height:64px;padding:14px 0;flex-shrink:0}
+.stepRule{display:none}
+.stepCopy{position:absolute;left:calc(100% + var(--section-pad) * 2);top:calc(100cqh / 3);width:100%}
+@media(max-width:760px){.processStep{position:relative;height:auto;padding:10px 0 8px}.stepCopy{position:static;width:100%}}
+@media(min-width:761px){.processImage{clip-path:polygon(calc(12% * var(--settle)) 0,100% 0,100% 100%,50% 100%,50% calc(100% - 33.3333% * var(--settle)),0 calc(100% - 33.3333% * var(--settle)))}.processFoot{left:calc(60% + var(--section-pad));right:auto;width:calc(20% - var(--section-pad) * 2);bottom:10%;display:block}.processFoot>p{margin-top:14px}.footCross{display:none}}

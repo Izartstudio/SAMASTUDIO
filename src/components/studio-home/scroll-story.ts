@@ -10,7 +10,7 @@ export const phase = (scroll: number, start: number, duration: number) => {
 export type Destination = 'introduction' | 'philosophy' | 'projects' | 'showcase' | 'expertise' | 'people' | 'contact';
 export const destinations: Record<Destination, number> = { introduction: 0, philosophy: 224, projects: 348, showcase: 420, expertise: 1080, people: 1745, contact: 2060 };
 
-export function useScrollStory() {
+export function useScrollStory(compactPeople = false) {
   const story = useRef<HTMLElement>(null);
   const metrics = useRef({ top: 0, height: 0 });
   const [scroll, setScroll] = useState(0);
@@ -29,8 +29,11 @@ export function useScrollStory() {
     let initialized = false;
     let scale = 0;
 
-    const readTarget = () => Math.max(0, Math.min(2300,
-      (window.scrollY - metrics.current.top) / metrics.current.height * 100));
+    const readTarget = () => {
+      const raw = (window.scrollY - metrics.current.top) / metrics.current.height * 100;
+      const mapped = compactPeople && raw > 1745 ? raw <= 1850 ? 1745 + (raw - 1745) * 3 : raw + 210 : raw;
+      return Math.max(0, Math.min(2300, mapped));
+    };
 
     const tick = (now: number) => {
       animationFrame = 0;
@@ -99,15 +102,17 @@ export function useScrollStory() {
       motion.removeEventListener('change', onScroll);
       document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, []);
+  }, [compactPeople]);
 
   const goTo = useCallback((destination: Destination) => {
     if (!story.current) return;
     const { top, height } = metrics.current;
+    const logical = destinations[destination];
+    const physical = compactPeople && logical > 1745 ? logical <= 2060 ? 1745 + (logical - 1745) / 3 : logical - 210 : logical;
     window.scrollTo({
-      top: top + (height || window.innerHeight) * destinations[destination] / 100,
+      top: top + (height || window.innerHeight) * physical / 100,
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
     });
-  }, []);
+  }, [compactPeople]);
   return { story, scroll, goTo, viewport };
 }

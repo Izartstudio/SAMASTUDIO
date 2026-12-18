@@ -5,17 +5,17 @@ import { footerScene } from './footer-scene';
 import type { Destination } from './scroll-story';
 import s from './studio-home.module.css';
 
-function StudioFooter({ scroll, goTo }: { scroll: number; goTo: (destination: Destination) => void }) {
+function StudioFooter({ scroll, goTo, aligned = false }: { scroll: number; goTo: (destination: Destination) => void; aligned?: boolean }) {
   const scene = footerScene(scroll);
   const navigate = (event: MouseEvent<HTMLAnchorElement>, destination: Destination) => { event.preventDefault(); goTo(destination); };
-  return <footer className={s.footer} role="contentinfo" aria-label="SAMA studio footer" aria-hidden={scene.progress === 0} inert={scene.progress < .96} style={{
+  return <footer className={`${s.footer} ${aligned ? s.footerAligned : ''}`} role="contentinfo" aria-label="SAMA studio footer" aria-hidden={scene.progress === 0} inert={scene.progress < .96} style={{
     clipPath: `inset(${(1 - scene.progress) * 100}% 0 0 0)`,
     '--footer-content-shift': `${scene.contentShift}px`,
     '--footer-wordmark-shift': `${scene.wordmarkShift}px`,
   } as CSSProperties}>
     <div className={s.footerCanvas}>
     <svg className={s.footerGrid} viewBox="0 0 1440 576" preserveAspectRatio="none" aria-hidden="true"><g stroke="white" strokeOpacity=".25" strokeWidth=".7">
-      {[139, 603, 884, 1278].map(x => <line key={x} x1={x} x2={x} y1="0" y2="576" />)}
+      {(aligned ? [288, 576, 864, 1152] : [139, 603, 884, 1278]).map(x => <line key={x} x1={x} x2={x} y1="0" y2="576" />)}
       <line x1="0" x2="1440" y1="198" y2="198" />
     </g></svg>
     <p className={s.footerNote}>considered design for architecture &amp; interiors, from first sketch to final fix on site.</p>

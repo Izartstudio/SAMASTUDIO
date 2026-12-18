@@ -4,9 +4,9 @@ import { foundersScene, foundersTiming } from './founders-scene';
 import type { CSSProperties } from 'react';
 import s from './studio-home.module.css';
 
-function Founders({ scroll }: { scroll: number }) {
-  const scene = foundersScene(scroll);
-  const visible = scroll > foundersTiming.portraits && scroll < 1885;
+function Founders({ scroll, connected = false }: { scroll: number; connected?: boolean }) {
+  const scene = foundersScene(scroll, connected);
+  const visible = scroll > (connected ? 1515 : foundersTiming.portraits) && scroll < 1885;
   return <section className={s.founders} aria-label="Studio founders" aria-hidden={!visible} inert={!visible} style={{ '--founder-grid': scene.grid } as CSSProperties}>
     <div className={`${s.founderPortrait} ${s.maitrayeePortrait}`}>
       <div className={s.founderReveal} style={{ clipPath: `inset(0 ${(1 - scene.maitrayee) * 100}% ${(1 - scene.maitrayee) * 100}% 0)` }}>

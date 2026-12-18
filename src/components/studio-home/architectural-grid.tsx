@@ -8,14 +8,14 @@ import { minimizedProject } from './project-exit';
 import { contactScene, contactShape } from './contact-scene';
 import s from './studio-home.module.css';
 
-function ArchitecturalGrid({ scroll, viewport }: { scroll: number; viewport: { left: number; right: number } }) {
+function ArchitecturalGrid({ scroll, viewport, connectedPeople = false }: { scroll: number; viewport: { left: number; right: number }; connectedPeople?: boolean }) {
   const straighten = phase(scroll, 15, 55);
   const expand = phase(scroll, 135, 45);
   const rise = phase(scroll, 95, 40);
   const middle = phase(scroll, 105, 35);
   const frame = projectFrame(scroll);
   const scene = showcaseScene(scroll);
-  const founders = foundersScene(scroll);
+  const founders = foundersScene(scroll, connectedPeople);
   const contact = contactScene(scroll);
   const cardForms = scene.images.map((_, index) => index === 0 ? projectPhase(scroll, 394, 26) : projectPhase(scene.travel, index - .9, .65));
   const endGrid = finalGrid(scroll, scene.images[3]);
