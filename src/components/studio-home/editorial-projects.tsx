@@ -7,7 +7,8 @@ import s from './editorial-sections.module.css';
 
 // One pinned frame carries the photograph and negative space between projects.
 const changeovers = [490, 635, 780];
-export const projectTravel = (scroll: number) => changeovers.reduce((value, start) => value + phase(scroll, start, 65), 0);
+const changeoverDurations = [65, 90, 65];
+export const projectTravel = (scroll: number) => changeovers.reduce((value, start, index) => value + phase(scroll, start, changeoverDurations[index]), 0);
 
 function EditorialProjects({ scroll }: { scroll: number }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -62,13 +63,13 @@ function EditorialProjects({ scroll }: { scroll: number }) {
   const travel = projectTravel(scroll);
   const current = Math.round(travel);
   const spreadStyle = (index: number): CSSProperties => {
-    const incoming = index === 0 ? 1 : phase(scroll, changeovers[index - 1], 65);
-    const outgoing = index === 3 ? 0 : phase(scroll, changeovers[index], 65);
+    const incoming = index === 0 ? 1 : phase(scroll, changeovers[index - 1], changeoverDurations[index - 1]);
+    const outgoing = index === 3 ? 0 : phase(scroll, changeovers[index], changeoverDurations[index]);
     return {
       zIndex: index,
       opacity: incoming * (1 - outgoing),
       visibility: incoming === 0 || outgoing === 1 ? 'hidden' : 'visible',
-      '--content': phase(incoming, .45, .55) * (1 - phase(outgoing, 0, .45)),
+      '--content': (index === 0 ? phase(expansion, .8, .2) : phase(incoming, .45, .55)) * (1 - phase(outgoing, 0, .45)),
     } as CSSProperties;
   };
   // The second spread leaves the right half open. The third carries that
@@ -78,8 +79,8 @@ function EditorialProjects({ scroll }: { scroll: number }) {
   const paper = Math.round(mix(13, 245, frame));
   const openSpace = phase(travel, 0, 1);
   const closeSpace = phase(travel, 2, 1);
-  const voidLeft = travel <= 1 ? mix(100, 60, openSpace) : mix(mix(60, 52, third), 100, closeSpace);
-  const voidTop = mix(14, 57, third);
+  const voidLeft = travel <= 1 ? mix(100, 52, openSpace) : mix(52, 100, closeSpace);
+  const voidTop = mix(0, 57, third);
   const mobileVoidLeft = travel <= 1 ? mix(100, 70, openSpace) : mix(mix(70, 26, third), 100, closeSpace);
   const handoff = phase(scroll, 925, 45);
   const visible = scroll >= 362 && scroll < 980;

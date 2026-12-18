@@ -44,7 +44,7 @@
 .paperSpread .editorialTitle{left:60%;top:23%;width:32%;font-size:52px}
 .paperSpread .projectCaption{left:60%;width:32%;bottom:23%}
 .paperSpread .surveyCross{left:calc(52% - 10px)}
-.ruyaNotch{left:calc(60% - 8% * var(--third));top:calc(14% + 43% * var(--third));bottom:0}
+.ruyaNotch{left:52%;top:var(--void-top);bottom:0}
 @media(max-width:760px){
 .sharedProjectFrame{left:0;top:calc(32% * var(--frame));width:calc(100% - 30% * var(--frame));height:calc(100% - 57% * var(--frame))}
 .paperSpread .editorialTitle{left:7%;top:19%;width:86%;font-size:38px}
@@ -127,3 +127,22 @@
 .stepCopy{position:absolute;left:calc(100% + var(--section-pad) * 2);top:calc(100cqh / 3);width:100%}
 @media(max-width:760px){.processStep{position:relative;height:auto;padding:10px 0 8px}.stepCopy{position:static;width:100%}}
 @media(min-width:761px){.processImage{clip-path:polygon(calc(12% * var(--settle)) 0,100% 0,100% 100%,50% 100%,50% calc(100% - 33.3333% * var(--settle)),0 calc(100% - 33.3333% * var(--settle)))}.processFoot{left:calc(60% + var(--section-pad));right:auto;width:calc(20% - var(--section-pad) * 2);bottom:10%;display:block}.processFoot>p{margin-top:14px}.footCross{display:none}}
+
+/* Keep the carried paper block outside the photograph's tonal overlay. */
+.ruya .photoShade{clip-path:polygon(0 0,100% 0,100% var(--void-top),52% var(--void-top),52% 100%,0 100%)}
+@media(max-width:760px){.ruya .photoShade{clip-path:polygon(0 0,100% 0,100% 57%,26% 57%,26% 100%,0 100%)}}
+
+/* Grow the actual photograph from the existing project square, rather than
+   uncovering a viewport-sized crop through a small slanted aperture. */
+.projectPortal{clip-path:inset(var(--portal-top) var(--portal-right) var(--portal-bottom) var(--portal-left))}
+.sharedProjectFrame{
+ left:calc((229px - var(--edge-x)) * (1 - var(--open)) + 8% * var(--frame));
+ top:calc((309px - var(--edge-y)) * (1 - var(--open)) + 14% * var(--frame));
+ width:calc(278px * (1 - var(--open)) + 100% * var(--open) - 56% * var(--frame));
+ height:calc(192px * (1 - var(--open)) + 100% * var(--open) - 28% * var(--frame));
+}
+.sharedProjectFrame img{object-position:50% calc(50% + 2% * var(--open))}
+.earthy .photoShade,.earthy .photoGrid{opacity:var(--open)}
+@media(max-width:760px){
+ .sharedProjectFrame{left:calc(7% * (1 - var(--open)));top:calc(29% * (1 - var(--open)) + 32% * var(--frame));width:calc(75% * (1 - var(--open)) + 100% * var(--open) - 30% * var(--frame));height:calc(26% * (1 - var(--open)) + 100% * var(--open) - 57% * var(--frame))}
+}
