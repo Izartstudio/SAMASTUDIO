@@ -296,82 +296,8 @@
   .sceneImage{transform:scale(var(--scene-scale,1))!important}
   .sceneCard{transform:translate3d(0,var(--card-exit-y,0px),0)!important}
 }
-/* One-time entrance uses compositor animation, independently of the scroll timeline. */
 .headline,.introCopy{overflow:hidden}
 .headlineReveal,.introReveal{display:block}
-.story[data-entrance=pending] .entranceGrid line{stroke-dasharray:1;stroke-dashoffset:1}
-.story[data-entrance=pending] .photo img{clip-path:inset(0 100% 0 0)}
-.story[data-entrance=pending] .headlineReveal,.story[data-entrance=pending] .introReveal{transform:translate3d(0,110%,0);opacity:0}
-.story[data-entrance=pending] .survey,.story[data-entrance=pending] .cue,.story[data-entrance=pending] .header,.story[data-entrance=pending] .index{visibility:hidden}
-.story[data-entrance=playing] .entranceGrid line{stroke-dasharray:1;animation:entrance-line 900ms cubic-bezier(.22,1,.36,1) both}
-.story[data-entrance=playing] .entranceGrid line:nth-child(2){animation-delay:80ms}
-.story[data-entrance=playing] .entranceGrid line:nth-child(3){animation-delay:140ms}
-.story[data-entrance=playing] .entranceGrid line:nth-child(n+5){animation-delay:180ms}
-.story[data-entrance=playing] .photo img{animation:entrance-photo 1000ms cubic-bezier(.22,1,.36,1) 650ms both}
-.story[data-entrance=playing] .headlineReveal{animation:entrance-text 750ms cubic-bezier(.22,1,.36,1) 1200ms both}
-.story[data-entrance=playing] .introReveal{animation:entrance-text 750ms cubic-bezier(.22,1,.36,1) 1450ms both}
-.story[data-entrance=playing] .survey{animation:entrance-detail 600ms cubic-bezier(.22,1,.36,1) 1600ms both}
-.story[data-entrance=playing] .cue{animation:entrance-detail 550ms cubic-bezier(.22,1,.36,1) 1750ms both}
-.story[data-entrance=playing] .header{animation:entrance-detail 650ms cubic-bezier(.22,1,.36,1) 250ms both}
-.story[data-entrance=playing] .index{animation:entrance-detail 600ms cubic-bezier(.22,1,.36,1) 1700ms both}
-@keyframes entrance-line{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes entrance-photo{from{clip-path:inset(0 100% 0 0);transform:scale(1.035)}to{clip-path:inset(0 0 0 0);transform:scale(1)}}
-@keyframes entrance-text{from{transform:translate3d(0,110%,0);opacity:0}to{transform:translate3d(0,0,0);opacity:1}}
-@keyframes entrance-detail{from{transform:translate3d(0,8px,0);opacity:0}to{transform:translate3d(0,0,0);opacity:1}}
-@media(max-width:760px){
-  .story[data-entrance=pending] .board::before{opacity:0;clip-path:inset(0 100% 0 0)}
-  .story[data-entrance=playing] .board::before{animation:entrance-mobile-grid 950ms cubic-bezier(.22,1,.36,1) both}
-}
-@keyframes entrance-mobile-grid{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
-@media(prefers-reduced-motion:reduce){
-  .story[data-entrance] .entranceGrid line{animation:none;stroke-dasharray:none;stroke-dashoffset:0}
-  .story[data-entrance] .photo img,.story[data-entrance] .headlineReveal,.story[data-entrance] .introReveal,.story[data-entrance] .survey,.story[data-entrance] .cue,.story[data-entrance] .header,.story[data-entrance] .index{animation:none;transform:none;clip-path:none;opacity:1;visibility:visible}
-}
-
-@media(prefers-reduced-motion:reduce){
-  .story[data-entrance=pending] .board::before,.story[data-entrance=playing] .board::before{animation:none;clip-path:none;opacity:1}
-}
-/* The compact drawing is the hero's actual silhouette, at the same coordinates. */
-.loader{position:absolute;inset:0;z-index:40;pointer-events:none;isolation:isolate}
-.loader::before{content:'';position:absolute;inset:0;background:var(--bg);z-index:-1}
-.loaderDrawing{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.loaderDraft{transform-box:view-box;transform-origin:719px 468px;transform:translateY(-18px) scale(.23);will-change:transform,opacity}
-.loaderOutline{stroke:var(--accent);stroke-width:1.3;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1}
-.loaderGuides path{stroke:var(--accent);stroke-opacity:.24;stroke-width:.7;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1}
-.loaderMarks path{stroke:var(--accent);stroke-width:1;vector-effect:non-scaling-stroke}
-.loaderMarks{opacity:0}
-.loaderWash{fill:#2D5F46;fill-opacity:.08}
-.loaderCaption{position:absolute;left:50%;top:calc(50% + 100px);display:flex;flex-direction:column;align-items:center;gap:18px;transform:translateX(-50%);white-space:nowrap}
-.loaderCaption img{display:block;width:132px;height:20px}
-.loaderCaption span{font:500 10px/14px var(--sama-font);letter-spacing:.12em;color:#848384}
-.story[data-entrance=pending] .loaderOutline{animation:loader-draw 950ms cubic-bezier(.65,0,.25,1) both}
-.story[data-entrance=pending] .loaderGuides path{animation:loader-draw 800ms cubic-bezier(.22,1,.36,1) 150ms both}
-.story[data-entrance=pending] .loaderMarks{animation:loader-appear 500ms ease 400ms both}
-.story[data-entrance=pending] .loaderCaption{animation:loader-caption-in 650ms cubic-bezier(.22,1,.36,1) 250ms both}
-.story[data-entrance=playing] .loader::before{animation:loader-clear 500ms ease both}
-.story[data-entrance=playing] .loaderDraft{animation:loader-unfold 1000ms cubic-bezier(.76,0,.24,1) both}
-.story[data-entrance=playing] .loaderOutline,.story[data-entrance=playing] .loaderGuides path{stroke-dashoffset:0}
-.story[data-entrance=playing] .loaderWash{animation:loader-clear 350ms ease both}
-.story[data-entrance=playing] .loaderCaption{animation:loader-caption-out 250ms ease both}
-.story[data-entrance=playing] .loaderDrawing{animation:loader-clear 300ms ease 850ms both}
-.story[data-entrance=complete] .loader{display:none}
-@keyframes loader-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes loader-appear{from{opacity:0}to{opacity:1}}
-@keyframes loader-clear{from{opacity:1}to{opacity:0}}
-@keyframes loader-caption-in{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
-@keyframes loader-caption-out{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-6px)}}
-@keyframes loader-unfold{from{transform:translateY(-18px) scale(.23)}to{transform:translateY(0) scale(1)}}
-@media(max-width:760px){
-  .loaderDraft{transform:translateY(-18px) scale(.7)}
-  .loaderCaption{top:calc(50% + 90px);gap:14px}
-  .loaderCaption span{font-size:8px;letter-spacing:.1em}
-  .story[data-entrance=playing] .loaderDraft{animation-name:loader-unfold-mobile}
-}
-@keyframes loader-unfold-mobile{from{transform:translateY(-18px) scale(.7)}to{transform:translateY(30px) scale(1.76,2.8)}}
-@media(prefers-reduced-motion:reduce){
-  .loader{display:none}
-}
-.story[data-entrance=playing] .loaderMarks{animation:loader-clear 500ms ease both}
 .sceneLighting{position:absolute;inset:0;pointer-events:none;will-change:opacity;background-blend-mode:multiply}
 @media(prefers-reduced-motion:reduce){
   .sceneLighting{display:none}
@@ -410,12 +336,6 @@
 @media(max-width:760px){.labelIndex{--dot-gap:7px}.activeDot{width:3px;height:3px}}
 @media(prefers-reduced-motion:reduce){.activeDot[data-ready=true]{transition:none;will-change:auto}}
 
-/* The new opening reveals the existing photograph through its actual silhouette. */
-.story[data-preloader=editorial][data-entrance=playing] .photo img{animation:preloader-photo-settle 1850ms cubic-bezier(.4,0,.2,1) both}
-.story[data-preloader=editorial][data-entrance=playing] .entranceGrid line{animation-delay:500ms}
-
-@keyframes preloader-photo-settle{from{clip-path:none;transform:none}to{clip-path:none;transform:none}}
-
 .contactAligned{left:calc((1440px - 100vw / var(--board-scale,1)) / 2);top:calc((900px - 100svh / var(--board-scale,1)) / 2);width:calc(100vw / var(--board-scale,1));height:calc(100svh / var(--board-scale,1));z-index:8}
 .contactAligned .contactBlock{left:40%;top:0;width:60%;height:100%}
 .contactAligned .contactLabel{left:2.2%;top:calc(100% / 3 - 30px)}
@@ -441,25 +361,6 @@
 
 .contactMobilePath{display:none}
 @media(max-width:760px){.contactDesktopPath{display:none}.contactMobilePath{display:block}.contactAligned .contactAction{left:calc(33.3333% + 8px);max-width:calc(33.3333% - 16px)}.contactAligned .contactDetails a{display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere}}
-
-/* One persistent hero headline, above the loader paper, changes ink with the background. */
-.story[data-preloader=editorial][data-entrance=pending] .headline,
-.story[data-preloader=editorial][data-entrance=playing] .headline{z-index:41;overflow:visible}
-.story[data-preloader=editorial][data-entrance=pending] .headlineReveal,
-.story[data-preloader=editorial][data-entrance=playing] .headlineReveal{animation:none;transform:none;opacity:1}
-.story[data-preloader=editorial][data-entrance=pending] .headline{color:#191b17}
-.story[data-preloader=editorial][data-entrance=playing] .headline{animation:headline-ink 700ms ease 1550ms both}
-/* Wings' horizontal-band stretch: 40 slices, .8s in/out ease, .01s stagger.
-   Vector DOM text replaces its canvas texture so the settled type remains crisp. */
-.loadingWord{position:relative;display:inline-block;white-space:nowrap}
-.wordMeasure{color:transparent}
-.wordBand{position:absolute;inset:0;display:block;transform-origin:left center;clip-path:inset(calc(var(--band) * 2.5%) 0 calc((39 - var(--band)) * 2.5%) 0)}
-.story[data-preloader=editorial][data-entrance=pending] .wordBand{animation:band-stretch 800ms cubic-bezier(.76,0,.24,1) calc(1900ms + var(--word-index) * 180ms + (39 - var(--band)) * 10ms) both}
-.story[data-preloader=editorial][data-entrance=complete] .wordBand{display:none}
-.story[data-preloader=editorial][data-entrance=complete] .wordMeasure{color:inherit}
-@keyframes band-stretch{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes headline-ink{from{color:#191b17}to{color:#f7f6f7}}
-@media(prefers-reduced-motion:reduce){.story[data-preloader=editorial][data-entrance] .headline{animation:none;color:#f7f6f7}.story[data-preloader=editorial][data-entrance] .wordBand{animation:none;display:none}.story[data-preloader=editorial][data-entrance] .wordMeasure{color:inherit}}
 
 .facadeStory{--bg:#0f0f0f}
 .facadeIntro{
@@ -509,8 +410,6 @@
 .facadeIndex{padding:0 24px;height:62px}
 .facadeIndex button,.facadeIndex .active,.facadeIndex .indexLink{font:400 12px/16px var(--sama-font);letter-spacing:0;color:var(--ink);opacity:1}
 .facadeIndex .activeDot{display:none}
-.story[data-entrance=pending] .facadeCue{visibility:hidden}
-.story[data-entrance=playing] .facadeCue{animation:entrance-detail 550ms cubic-bezier(.22,1,.36,1) 1750ms both}
 @media(max-width:1024px){
   .board[data-facade=true]{
     --chapter-edge-x:0px;--chapter-edge-y:0px;--chapter-width:100%;--chapter-height:100%;
@@ -550,9 +449,6 @@
   .facadeIndex{display:flex;gap:8px;height:60px;padding:0 4%;background:linear-gradient(transparent,#0f0f0fd9)}
   .facadeIndex button,.facadeIndex .active,.facadeIndex .indexLink{font-size:clamp(8px,2.25vw,11px)}
 }
-@media(prefers-reduced-motion:reduce){
-  .story[data-entrance] .facadeCue{animation:none;visibility:visible}
-}
 .board:has([data-expertise-light=true]) .facadeHeader:not(.menuOpen) .wordmark img{filter:invert(1)}
 @media(min-width:1025px){
   .facadeIndex.indexLight :is(button:not(:first-of-type),.indexLink){color:#0f0f0f}
@@ -562,8 +458,9 @@
 
 .facadeIndex .indexLink{text-transform:uppercase;text-decoration:none;white-space:nowrap}
 @media(max-width:480px){
-  .facadeIndex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 8px;align-content:center;text-align:center}
-  .facadeIndex button{justify-self:center}
+  .facadeIndex{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px 0;align-content:center;text-align:center}
+  .facadeIndex :is(button,.indexLink){grid-column:span 3;justify-self:center}
+  .facadeIndex :is(button,.indexLink):nth-of-type(n+5),.facadeIndex .indexLink{grid-column:span 4}
 }
 
 @media(prefers-reduced-motion:no-preference){

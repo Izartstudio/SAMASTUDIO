@@ -1,4 +1,7 @@
+'use client';
+
 /* eslint-disable @next/next/no-img-element */
+import { moveWithinControls } from '@/lib/keyboard-navigation';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { memo, useEffect, useRef, useState } from 'react';
@@ -13,7 +16,7 @@ const links = [
   ['studio', 'people'],
 ] as const;
 
-function StudioMenu({ goTo }: { goTo: (destination: Destination) => void }) {
+function StudioMenu({ goTo }: { goTo?: (destination: Destination) => void }) {
   const router = useRouter();
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -67,11 +70,15 @@ function StudioMenu({ goTo }: { goTo: (destination: Destination) => void }) {
     closeTimer.current = setTimeout(finish, 440);
   };
 
-  const navigate = (destination: Destination) => close(() => goTo(destination));
+  const sectionHref = (destination: Destination) => goTo ? `#${destination}` : `/#${destination}`;
+  const navigate = (destination: Destination) => close(() => {
+    if (goTo) goTo(destination);
+    else router.push(sectionHref(destination));
+  });
 
   return <>
-    <header className={`${shared.header} ${shared.facadeHeader} ${s.triggerHeader}`}>
-      <a href="#introduction" className={shared.wordmark} aria-label="SAMA studio — introduction" onClick={event => { event.preventDefault(); goTo('introduction'); }}><img src="/studio/wordmark.svg" alt="" width="132" height="20" /></a>
+    <header className={`${shared.header} ${shared.facadeHeader} ${s.triggerHeader} ${goTo ? '' : s.journalTrigger}`}>
+      <a href={goTo ? "#introduction" : "/"} className={shared.wordmark} aria-label="SAMA studio — introduction" onClick={event => { if (goTo) { event.preventDefault(); goTo('introduction'); } }}><img src="/studio/wordmark.svg" alt="" width="132" height="20" /></a>
       <button ref={trigger} type="button" className={s.trigger} aria-label="Open navigation" aria-haspopup="dialog" aria-expanded={open} aria-controls="studio-full-menu" onClick={show}>+ +</button>
     </header>
 
@@ -80,17 +87,19 @@ function StudioMenu({ goTo }: { goTo: (destination: Destination) => void }) {
     }} onCancel={event => { event.preventDefault(); close(); }} onClose={() => { if (!dialog.current?.open) release(); }}>
       <button type="button" className={s.close} aria-label="Close navigation" onClick={() => close()} />
       <div className={s.identity}>
-        <a href="#introduction" aria-label="SAMA studio — introduction" onClick={event => { event.preventDefault(); navigate('introduction'); }}><img src="/studio/wordmark.svg" alt="" width="132" height="20" /></a>
+        <a href={sectionHref('introduction')} aria-label="SAMA studio — introduction" onClick={event => { event.preventDefault(); navigate('introduction'); }}><img src="/studio/wordmark.svg" alt="" width="132" height="20" /></a>
         <span aria-hidden="true">+ +</span>
       </div>
-      <nav className={s.links} aria-label="Studio navigation">
-        {links.map(([label, destination]) => <a key={destination} href={`#${destination}`} onClick={event => { event.preventDefault(); navigate(destination); }}>{label}<span className="sama-arrow" aria-hidden="true" /></a>)}
+      <nav className={s.links} aria-label="Studio navigation" onKeyDown={moveWithinControls}>
+        {links.map(([label, destination]) => <a key={destination} href={sectionHref(destination)} onClick={event => { event.preventDefault(); navigate(destination); }}>{label}<span className="sama-arrow" aria-hidden="true" /></a>)}
         <Link href="/media-and-publications" onNavigate={event => { event.preventDefault(); close(() => router.push('/media-and-publications')); }}>media &amp; publications<span className="sama-arrow" aria-hidden="true" /></Link>
+        <Link href="/blogs" onNavigate={event => { event.preventDefault(); close(() => router.push('/blogs')); }}>blogs<span className="sama-arrow" aria-hidden="true" /></Link>
         <a className={s.start} href="mailto:hello@sa-ma.in" onClick={() => close()}>start a project<span className="sama-arrow" aria-hidden="true" /></a>
       </nav>
-      <nav className={s.index} aria-label="Section index">
-        {facadeTargets.map(target => <a key={target} href={`#${target}`} onClick={event => { event.preventDefault(); navigate(target); }}>{sections[target]}</a>)}
+      <nav className={s.index} aria-label="Section index" onKeyDown={moveWithinControls}>
+        {facadeTargets.map(target => <a key={target} href={sectionHref(target)} onClick={event => { event.preventDefault(); navigate(target); }}>{sections[target]}</a>)}
         <Link href="/media-and-publications" onNavigate={event => { event.preventDefault(); close(() => router.push('/media-and-publications')); }}>media &amp; publications</Link>
+        <Link href="/blogs" onNavigate={event => { event.preventDefault(); close(() => router.push('/blogs')); }}>blogs</Link>
       </nav>
     </dialog>
   </>;

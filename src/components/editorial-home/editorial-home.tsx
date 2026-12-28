@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
 
+import { moveWithinControls } from '@/lib/keyboard-navigation';
 import { useEffect, useRef, useState } from 'react';
 import s from './editorial-home.module.css';
 
@@ -77,7 +78,7 @@ export default function EditorialHome() {
   }, [menuOpen]);
 
   const openProject = (index: number) => { setSelected(index); dialog.current?.showModal(); };
-  return <main ref={root} className={s.home}>
+  return <main id="site-content" tabIndex={-1} ref={root} className={s.home}>
     <a href="#projects" className={s.skip}>Skip to selected work</a>
     <header ref={menuRef} className={s.nav}>
       <div className={s.navTop}>
@@ -163,7 +164,7 @@ export default function EditorialHome() {
       <div className={s.footerBottom}><span>© 2026 SAMA STUDIO</span><span>DESIGNED TO BELONG.</span><span>SPACES FOR THE YEARS AHEAD.</span></div>
     </footer>
 
-    <nav className={`${s.index} ${dark ? s.indexDark : ''}`} aria-label="Section index">{chapters.map(([id, label], index) => <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}><span>0{index + 1}</span> {label}</a>)}</nav>
+    <nav className={`${s.index} ${dark ? s.indexDark : ''}`} aria-label="Section index" onKeyDown={moveWithinControls}>{chapters.map(([id, label], index) => <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}><span>0{index + 1}</span> {label}</a>)}</nav>
     <dialog ref={dialog} className={s.projectDialog} aria-labelledby="editorial-project-title" onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}><div className={s.dialogHeader}><span className={s.eyebrow}>SAMA / SELECTED WORK / 0{selected + 1}</span><button onClick={() => dialog.current?.close()} aria-label="Close project preview">Close ×</button></div><img src={projects[selected].image} alt={projects[selected].alt} width="1200" height="800" /><div className={s.dialogCaption}><h2 id="editorial-project-title">{projects[selected].name}</h2><p>{projects[selected].description}</p></div></dialog>
   </main>;
 }

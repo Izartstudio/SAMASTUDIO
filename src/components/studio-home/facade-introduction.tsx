@@ -4,7 +4,7 @@ import type { CSSProperties } from 'react';
 import { mix, phase } from './scroll-story';
 import s from './studio-home.module.css';
 
-export const facadeImage = '/studio/facade.png';
+const facadeImage = '/studio/facade.png';
 
 function FacadeIntroduction({ scroll, viewport }: { scroll: number; viewport: { left: number; right: number } }) {
   const frame = phase(scroll, 0, 35);

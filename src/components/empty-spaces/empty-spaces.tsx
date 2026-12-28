@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
 
+import { moveWithinControls } from '@/lib/keyboard-navigation';
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { blendFrame, duration, mix, sceneAt, scenes, smooth, type Frame } from './scene';
 import { useSpaceStory } from './use-space-story';
@@ -112,7 +113,7 @@ export default function EmptySpaces() {
     return () => { window.removeEventListener('keydown', escape); window.removeEventListener('pointerdown', outside); };
   }, [menuOpen]);
 
-  return <main ref={root} className={s.story} style={{ '--story-length': duration + 1 } as CSSProperties} aria-label="SAMA studio — spaces and the space in between">
+  return <main id="site-content" tabIndex={-1} ref={root} className={s.story} style={{ '--story-length': duration + 1 } as CSSProperties} aria-label="SAMA studio — spaces and the space in between">
     <a href="#empty-work" className={s.skip} onClick={event => { event.preventDefault(); navigate(2); }}>Skip to selected work</a>
     <div ref={stage} className={s.stage} style={{ ...frameStyle(photoFrame, mobilePhotoFrame), '--surface': `rgb(${paper} ${paper} ${paper - Math.round((1 - surface) * 5)})`, '--ink': surface > .5 ? '#f5f4ef' : '#191b17' } as CSSProperties}>
       <div ref={photo} className={`${s.photoWindow} ${manual ? s.manualPhoto : ''}`} style={frameStyle(blendFrame(a.frame, b.frame, blend), blendFrame(a.mobile, b.mobile, blend))}>
@@ -156,7 +157,7 @@ export default function EmptySpaces() {
       </section>
       <section className={`${s.scene} ${s.process}`} aria-label="Our process" aria-hidden={!inProcess} inert={!inProcess} style={{ '--content-opacity': manual ? 1 : processWeight, display: processWeight > 0 || manual ? undefined : 'none' } as CSSProperties}>
         <p className={`${s.mono} ${s.processLabel}`}>03 / FROM SITE TO BUILD</p><h2>one practice.<br /><span>all the way.</span></h2>
-        <nav className={s.stepNav} aria-label="Explore our process" onMouseLeave={() => setPreview(null)}>{process.map((item, index) => <button key={item.title} aria-pressed={step === index} onMouseEnter={() => setPreview({ step: index, at: progress })} onFocus={() => setPreview({ step: index, at: progress })} onClick={() => { setPreview({ step: index, at: progress }); goTo(index + 6); }}><span>0{index + 1}</span>{item.title}<b aria-hidden="true">↗</b></button>)}</nav>
+        <nav className={s.stepNav} aria-label="Explore our process" onKeyDown={moveWithinControls} onMouseLeave={() => setPreview(null)}>{process.map((item, index) => <button key={item.title} aria-pressed={step === index} onMouseEnter={() => setPreview({ step: index, at: progress })} onFocus={() => setPreview({ step: index, at: progress })} onClick={() => { setPreview({ step: index, at: progress }); goTo(index + 6); }}><span>0{index + 1}</span>{item.title}<b aria-hidden="true">↗</b></button>)}</nav>
         <div key={step} className={s.stepTitle}><p className={s.mono}>{process[step].label}</p><h3>{process[step].title}</h3></div><span className={s.stepNumber}>0{step + 1}</span><p className={s.stepCopy}>{process[step].copy}</p>
       </section>
       <section className={`${s.scene} ${s.people}`} aria-hidden={current !== 10} inert={current !== 10} style={{ '--content-opacity': weight(10), display: weight(10) > 0 ? undefined : 'none' } as CSSProperties}>
@@ -179,7 +180,7 @@ export default function EmptySpaces() {
         <button ref={menuButton} className={s.menuToggle} aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} aria-controls="empty-menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? '−' : '+'}</button>
         {menuOpen && <nav id="empty-menu" className={s.mobileMenu} aria-label="Mobile navigation"><button onClick={() => navigate(2)}>Work ↗</button><button onClick={() => navigate(6)}>Process ↗</button><button onClick={() => navigate(10)}>People ↗</button><a href="mailto:hello@sa-ma.in">Let’s talk ↗</a></nav>}
       </header>
-      <div className={s.pageFoot}><span className={s.mono}>SAMA / {chapterNames[current]}</span><div className={s.chapterDots} aria-label="Page chapters">{[{ name: 'Introduction', at: 0 }, { name: 'Work', at: 2 }, { name: 'Process', at: 6 }, { name: 'People', at: 10 }, { name: 'Contact', at: 11 }].map((chapter, index, list) => <button key={chapter.name} aria-label={chapter.name} aria-current={current >= chapter.at && current < (list[index + 1]?.at ?? 12) ? 'step' : undefined} onClick={() => navigate(chapter.at)} />)}</div><button className={s.next} onClick={() => navigate(Math.min(current + 1, 11))}>{current === 11 ? 'SAMA STUDIO © 2026' : 'KEEP EXPLORING ↓'}</button></div>
+      <div className={s.pageFoot}><span className={s.mono}>SAMA / {chapterNames[current]}</span><div className={s.chapterDots} role="group" aria-label="Page chapters" onKeyDown={moveWithinControls}>{[{ name: 'Introduction', at: 0 }, { name: 'Work', at: 2 }, { name: 'Process', at: 6 }, { name: 'People', at: 10 }, { name: 'Contact', at: 11 }].map((chapter, index, list) => <button key={chapter.name} aria-label={chapter.name} aria-current={current >= chapter.at && current < (list[index + 1]?.at ?? 12) ? 'step' : undefined} onClick={() => navigate(chapter.at)} />)}</div><button className={s.next} onClick={() => navigate(Math.min(current + 1, 11))}>{current === 11 ? 'SAMA STUDIO © 2026' : 'KEEP EXPLORING ↓'}</button></div>
     </div>
     {detail && <Detail index={detail.index} origin={detail.origin} onClose={() => setDetail(null)} />}
   </main>;

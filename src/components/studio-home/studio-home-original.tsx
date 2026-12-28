@@ -14,23 +14,20 @@ import { footerScene } from './footer-scene';
 import ProjectShowcase from './project-showcase';
 import StudioNavigation from './studio-navigation';
 import { phase, useScrollStory } from './scroll-story';
-import { useEntrance } from './use-entrance';
-import StudioLoader from './studio-loader';
 import s from './studio-home.module.css';
 
 const within = (value: number, start: number, end: number) => Math.max(start, Math.min(end, value));
 
 export default function StudioHome() {
   const { story, scroll, goTo, viewport } = useScrollStory();
-  const entrance = useEntrance();
   const projectProgress = projectFrame(scroll).progress;
   const showcaseExpansion = projectPhase(scroll, 362, 58);
   const gridScroll = scroll >= 1070 && scroll < 1480 ? 1070 : scroll >= 1745 && scroll < 1800 ? 1745 : scroll;
   const cue = phase(scroll, 5, 30);
   const footer = footerScene(scroll);
-  return <main ref={story} className={s.story} id="introduction" data-entrance={entrance}>
+  return <main ref={story} className={s.story} id="introduction">
     <a href="#philosophy" className={s.skip} onClick={event => { event.preventDefault(); goTo('philosophy'); }}>Skip to philosophy</a>
-    <div className={s.stage} data-story-stage>
+    <div id="site-content" tabIndex={-1} className={s.stage} data-story-stage>
       <div className={s.storyScene} inert={footer.progress >= .98} style={{ transform: `translate3d(0,${footer.sceneShift}px,0)` }}>
       <div className={s.board} style={{
         '--mobile-grid-middle': `${50 + 32 * projectProgress}%`,
@@ -51,7 +48,6 @@ export default function StudioHome() {
           <span className={s.keepScrolling} style={{ opacity: Math.max(cue * (1 - phase(scroll, 350, 35)), phase(scroll, 900, 40)) * (1 - phase(scroll, 1850, 60)) }}>keep scrolling<i><b /><b /></i></span>
         </div>
         <StudioNavigation scroll={within(scroll, 0, 2060)} goTo={goTo} numbered />
-        <StudioLoader />
       </div>
       </div>
       <StudioFooter scroll={within(scroll, 2120, 2260)} goTo={goTo} />

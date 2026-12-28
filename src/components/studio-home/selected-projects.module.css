@@ -30,14 +30,13 @@
 
 .photographs{
   position:absolute;inset:calc(21.78% * (1 - var(--expand))) 0 calc(34.44% * (1 - var(--expand))) calc(75% * (1 - var(--expand)));
-  overflow:hidden;padding:0;border:0;background:#0f0f0f;pointer-events:auto;
+  overflow:hidden;background:#0f0f0f;
   clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
 }
 .photographs img{position:absolute;inset:0;object-position:center 52%}
 .photographs img:first-child{object-position:center calc(50% - 18% * var(--expand))}
 .photographs img:last-child{scale:calc(1.1 - .1 * var(--cut))}
 .photographs::after{content:'';position:absolute;inset:0;background:#000;opacity:calc(.24 * var(--expand));pointer-events:none}
-.photographs:focus-visible{outline:2px solid #7bc77e;outline-offset:-3px}
 .spread,.caption{position:absolute;inset:0;pointer-events:none}
 .projectGrid{--grid-x1:25%;--grid-x2:50%;--grid-x3:71.6%;--grid-x4:100%;--grid-y1:25.11%;--grid-y2:50%;--grid-y3:74.78%;z-index:1}
 .spread[data-project="2"] .projectGrid{--grid-x1:21.8%}
@@ -60,9 +59,6 @@
 .projectCount{left:51.67%;top:21.11%}
 .projectLabel{left:51.67%;top:27.1%}
 .projectHeading{left:73.05%;bottom:52.1%;font-size:50px;line-height:1.12;font-weight:500;letter-spacing:-.016em}
-.projectHeading button{display:flex;align-items:center;gap:.4em;padding:0;border:0;background:none;line-height:inherit;letter-spacing:inherit;font:inherit;color:inherit;white-space:nowrap;pointer-events:auto}
-.projectHeading button:hover span{transform:translate(2px,-2px)}
-.projectHeading span{transition:transform .2s ease}
 .projectDescription{left:51.67%;bottom:52.5%;width:260px;font-size:17px;line-height:19px;letter-spacing:-.025em}
 .spread:not([data-project="0"]){color:#0f0f0f}
 .spread:is([data-project="1"],[data-project="2"]) .projectCount{color:#fff}
@@ -151,7 +147,6 @@
     top:calc(var(--card-top) * (1 - var(--paper-expand)));
     bottom:calc((100% - var(--card-bottom) + 10% * var(--paper-expand)) * (1 - var(--paper-cover)));
   }
-  .projectHeading button{white-space:normal;text-align:left}
   .spread:is([data-project="1"],[data-project="2"]) :is(.projectCount,.projectLabel,.projectHeading){
     left:calc(var(--card-left) + var(--card-pad));
   }
@@ -170,9 +165,6 @@
   .spread[data-project="0"] .projectDescription{left:54%;width:39%}
   .spread[data-project="3"] .projectHeading{left:calc(var(--card-left) + var(--card-pad))}
   .spread[data-project="3"] .projectDescription{width:calc(var(--project-right) - 35% - var(--card-pad))}
-}
-@media(prefers-reduced-motion:reduce){
-  .projectHeading span{transition:none}
 }
 
 @media (601px <= width <= 1024px) {
@@ -205,7 +197,6 @@
     width:calc(var(--tablet-card-split) - var(--tablet-card-left) - 2 * var(--tablet-card-pad));
     font-size:clamp(25px,4vw,40px);
   }
-  .projectHeading button{white-space:normal;text-align:left}
   .spread:is([data-project="1"],[data-project="2"]) .projectDescription{
     left:calc(var(--tablet-card-split) + var(--tablet-card-pad));
     width:calc(var(--tablet-card-right) - var(--tablet-card-split) - 2 * var(--tablet-card-pad));

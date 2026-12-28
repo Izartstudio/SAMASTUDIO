@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { moveWithinControls } from '@/lib/keyboard-navigation';
 import Link from 'next/link';
 import { memo } from 'react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -57,13 +58,16 @@ function StudioNavigation({ scroll, goTo, light = false, numbered = false, facad
         <a className={s.startProject} href="mailto:hello@sa-ma.in"><span><span className={s.lineCta}>Start a project</span></span><b aria-hidden="true">++</b></a>
       </nav>}
     </header>}
-    <nav ref={index} className={`${s.index} ${light ? s.indexLight : ''} ${numbered ? '' : s.labelIndex} ${facade ? s.facadeIndex : ''}`} aria-label="Section index">
+    <nav ref={index} className={`${s.index} ${light ? s.indexLight : ''} ${numbered ? '' : s.labelIndex} ${facade ? s.facadeIndex : ''}`} aria-label="Section index" onKeyDown={moveWithinControls}>
       {!numbered && <span ref={dot} className={s.activeDot} aria-hidden="true" />}
       {(facade ? facadeTargets : targets).map((target, i) => {
         const current = target === targets[active];
         return <button key={target} onClick={() => navigate(target)} className={current ? s.active : undefined} aria-current={current ? 'step' : undefined}>{numbered && <b>0{i + 1}</b>}<span>{sections[target]}</span></button>;
       })}
-      {facade && <Link className={s.indexLink} href="/media-and-publications">media &amp; publications</Link>}
+      {facade && <>
+        <Link className={s.indexLink} href="/media-and-publications">media &amp; publications</Link>
+        <Link className={s.indexLink} href="/blogs">blogs</Link>
+      </>}
     </nav>
   </>;
 }

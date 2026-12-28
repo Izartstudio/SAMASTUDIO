@@ -1,4 +1,7 @@
+'use client';
+
 /* eslint-disable @next/next/no-img-element */
+import { moveWithinControls } from '@/lib/keyboard-navigation';
 import Link from 'next/link';
 import { memo, type CSSProperties } from 'react';
 import { phase, type Destination } from './scroll-story';
@@ -11,13 +14,13 @@ const links = [
   ['studio', 'people'],
 ] as const;
 
-function StudioEnding({ scroll, goTo }: { scroll: number; goTo: (destination: Destination) => void }) {
+function StudioEnding({ scroll, goTo }: { scroll: number; goTo?: (destination: Destination) => void }) {
   const greenRise = phase(scroll, 1800, 220);
   const detail = phase(scroll, 1925, 105);
   const { progress } = footerScene(scroll);
   const greenTravel = phase(scroll, footerTiming.start + 24, footerTiming.complete - footerTiming.start - 24);
   const wordmarkTravel = phase(scroll, footerTiming.start + 12, footerTiming.complete - footerTiming.start - 12);
-  return <div className={s.ending} hidden={greenRise === 0} data-footer={progress >= .5} style={{
+  return <div className={`${s.ending} ${goTo ? '' : s.embeddedEnding}`} hidden={greenRise === 0} data-footer={progress >= .5} style={{
     '--detail': detail,
     '--green-rise': greenRise,
     '--footer': progress,
@@ -36,9 +39,10 @@ function StudioEnding({ scroll, goTo }: { scroll: number; goTo: (destination: De
     <footer className={s.footer} aria-label="SAMA studio footer" inert={progress < .5}>
       <p className={s.invitation}>let’s read it together</p>
       <p className={s.note}>considered design for architecture &amp; interiors, from first sketch to final fix on site.</p>
-      <nav className={s.links} aria-label="Footer navigation">
-        {links.map(([label, destination]) => <a key={destination} href={`#${destination}`} onClick={event => { event.preventDefault(); goTo(destination); }}>{label}<span className="sama-arrow" aria-hidden="true" /></a>)}
+      <nav className={s.links} aria-label="Footer navigation" onKeyDown={moveWithinControls}>
+        {links.map(([label, destination]) => <a key={destination} href={`${goTo ? '' : '/'}#${destination}`} onClick={goTo ? event => { event.preventDefault(); goTo(destination); } : undefined}>{label}<span className="sama-arrow" aria-hidden="true" /></a>)}
         <Link href="/media-and-publications">media &amp; publications<span className="sama-arrow" aria-hidden="true" /></Link>
+        <Link href="/blogs">blogs<span className="sama-arrow" aria-hidden="true" /></Link>
       </nav>
       <address className={s.address}>
         <a href="mailto:hello@sa-ma.in"><span aria-hidden="true">@</span>hello@sa-ma.in</a>
@@ -46,7 +50,7 @@ function StudioEnding({ scroll, goTo }: { scroll: number; goTo: (destination: De
       </address>
       <p className={s.location}>new delhi</p>
       <p className={s.copyright}>© 2026 SAMA STUDIO</p>
-      <a className={s.wordmark} href="#introduction" aria-label="SAMA studio — back to top" onClick={event => { event.preventDefault(); goTo('introduction'); }}><img src="/studio/wordmark.svg" alt="" width="208" height="31" /></a>
+      <a className={s.wordmark} href={goTo ? "#introduction" : "/"} aria-label={goTo ? "SAMA studio — back to top" : "SAMA studio homepage"} onClick={goTo ? event => { event.preventDefault(); goTo('introduction'); } : undefined}><img src="/studio/wordmark.svg" alt="" width="208" height="31" /></a>
     </footer>
   </div>;
 }

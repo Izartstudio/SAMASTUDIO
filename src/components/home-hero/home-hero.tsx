@@ -12,7 +12,6 @@ import PerceptionFlow from './perception-flow';
 
 type GlyphStyle = import('react').CSSProperties & { '--delay': number };
 
-type Phase = 'loading' | 'opening' | 'ready';
 const views = [
   { label: 'a sense of arrival', image: '/home/exterior-study.webp', alt: 'A pale residential facade with planted terraces and a blue sky', note: 'outside, looking in.', kind: 'architecture' },
   { label: 'room to gather', image: '/home/interior-study.webp', alt: 'A warm interior with timber cabinetry, a dining table and a view through to greenery', note: 'space to come together.', kind: 'interiors' },
@@ -63,36 +62,10 @@ function LinkedHeadline({ reverse = false }: { reverse?: boolean }) {
 }
 
 export default function HomeHero() {
-  const [phase, setPhase] = useState<Phase>('loading');
   const [active, setActive] = useState(0);
   const [dialog, setDialog] = useState<'index' | 'studio' | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    const timers: ReturnType<typeof setTimeout>[] = [];
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const complete = () => { if (!cancelled) setPhase('ready'); };
-    if (reduced.matches) { timers.push(setTimeout(complete, 0)); return () => { cancelled = true; timers.forEach(clearTimeout); }; }
-    const assetsReady = Promise.allSettled([
-      document.fonts.ready,
-      ...['/home/exterior-study.webp', '/home/interior-study.webp'].map(src => {
-        const image = new window.Image(); image.src = src; return image.decode();
-      }),
-    ]);
-    // A bounded welcome, never a fabricated percentage or an indefinite loading gate.
-    const minimum = new Promise(resolve => timers.push(setTimeout(resolve, 650)));
-    const fallback = new Promise(resolve => timers.push(setTimeout(resolve, 1500)));
-    void Promise.all([Promise.race([assetsReady, fallback]), minimum]).then(() => {
-      if (cancelled) return;
-      setPhase(current => current === 'ready' ? current : 'opening');
-      timers.push(setTimeout(complete, 1500));
-    });
-    const onMotionChange = (event: MediaQueryListEvent) => { if (event.matches) complete(); };
-    reduced.addEventListener('change', onMotionChange);
-    return () => { cancelled = true; timers.forEach(clearTimeout); reduced.removeEventListener('change', onMotionChange); };
-  }, []);
 
   useEffect(() => {
     const element = dialogRef.current;
@@ -102,14 +75,12 @@ export default function HomeHero() {
 
   const openDialog = (kind: 'index' | 'studio', trigger: HTMLElement) => {
     triggerRef.current = trigger;
-    setPhase('ready');
     setDialog(kind);
   };
   const closeDialog = useCallback(() => { setDialog(null); triggerRef.current?.focus(); }, []);
   const select = (index: number) => { setActive(index); };
 
-  return <div className={s.home} data-phase={phase}>
-    <a className={s.skipLink} href="#home-content" onClick={() => setPhase('ready')}>skip to content</a>
+  return <div className={s.home} data-phase="ready">
     <SectionTimeline />
     <PerceptionFlow>
     <header className={s.header}>
@@ -117,7 +88,7 @@ export default function HomeHero() {
       <button className={s.spaceIndex} onClick={e => openDialog('index', e.currentTarget)} aria-haspopup="dialog">space index <Cross /></button>
     </header>
 
-    <main id="home-content" tabIndex={-1} className={s.main}>
+    <main id="site-content" tabIndex={-1} className={s.main}>
       <section className={s.hero} aria-labelledby="hero-title">
         <div className={s.frame} aria-hidden="true"><Parenthesis /><Parenthesis right /></div>
         <div className={s.heroEyebrow}><span>architecture & interiors</span><i /><span>new delhi, india</span></div>
@@ -158,7 +129,6 @@ export default function HomeHero() {
     <SelectedWorks />
 
 
-    {phase !== 'ready' && <button className={s.skipIntro} onClick={() => setPhase('ready')}>skip opening ↗</button>}
 
     <dialog ref={dialogRef} className={s.dialog} aria-labelledby="dialog-title" onCancel={closeDialog} onClose={() => { if (dialog) closeDialog(); }} onClick={e => { if (e.target === e.currentTarget) closeDialog(); }}>
       <div className={s.dialogHeader}><span>sama studio / {dialog === 'studio' ? 'a note' : 'space index'}</span><button onClick={closeDialog} aria-label="Close dialog">close ×</button></div>

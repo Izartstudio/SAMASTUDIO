@@ -61,3 +61,5 @@
   .prefooter,.invitation,.note,.links,.address,.location,.copyright,.wordmark{translate:none}
   .drawing{--green-travel:var(--footer)}
 }
+
+.embeddedEnding{left:0;top:0;width:100%;height:100%}

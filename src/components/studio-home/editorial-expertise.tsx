@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { moveWithinControls } from '@/lib/keyboard-navigation';
 import { memo, useState, type CSSProperties } from 'react';
 import { editorialFoundersHandoff } from './founders-scene';
 import { expertiseHandoff } from './project-frame';
@@ -33,7 +34,7 @@ function EditorialExpertise({ scroll }: { scroll: number }) {
       }} />)}
     </div>
     <div className={layout.expertiseContent} style={{ opacity: phase(scroll, expertiseHandoff, 70) * (1 - departure) }}>
-      <div className={layout.stepList} aria-label="Expertise steps">
+      <div className={layout.stepList} role="group" aria-label="Expertise steps" onKeyDown={moveWithinControls}>
         {steps.map((step, index) => <button key={step.title} type="button" aria-pressed={index === current} onClick={() => setSelection({ step: index, at: scroll })}>{step.title}<span className="sama-arrow" aria-hidden="true" /></button>)}
       </div>
       {steps.map((step, index) => {

@@ -34,8 +34,9 @@
 .maitrayeePortrait{left:var(--chapter-x1);top:var(--chapter-y1);width:calc(var(--chapter-x2) - var(--chapter-x1));height:calc(var(--chapter-y2) - var(--chapter-y1))}
 .maitrayeePortrait img{clip-path:polygon(28.17% 0,100% 0,100% 100%,82.54% 100%,82.54% 53.3%,57.75% 53.3%,57.75% 100%,0 100%)}
 .sidPortrait{left:var(--chapter-x3);top:var(--chapter-y2);width:calc(100% - var(--chapter-x3));height:calc(var(--chapter-y3) - var(--chapter-y2))}
+.sidPortrait{clip-path:none}
 .sidCrop{position:absolute;inset:0;clip-path:polygon(0 0,17.46% 0,17.46% 46.7%,42.25% 46.7%,42.25% 0,100% 0,71.83% 100%,0 100%)}
-.sidCrop img{width:128%;object-position:50% 36%}
+.sidCrop img{width:128%;object-position:50% 36%;translate:0 calc(100% * (1 - var(--portrait-reveal)))}
 .maitrayeeCopy{left:calc(var(--chapter-x1) + 24px);top:calc(var(--chapter-y2) + 22px)}
 .sidCopy{left:calc(var(--chapter-x3) + 24px);top:calc(var(--chapter-y1) + 56px)}
 .biography{width:210px;color:#c2c2c2;font:400 17px/22px var(--sama-font)}
@@ -60,3 +61,5 @@
   }
   .sidCopy{left:calc(var(--chapter-x1) + var(--tablet-gutter));width:calc(var(--chapter-x2) - var(--chapter-x1) - 2 * var(--tablet-gutter))}
 }
+
+@media(prefers-reduced-motion:reduce){.sidCrop img{translate:none}}

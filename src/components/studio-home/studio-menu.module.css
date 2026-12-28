@@ -1,4 +1,6 @@
 .triggerHeader{overflow:visible}
+.triggerHeader.journalTrigger{top:12px;left:12px}
+.trigger,.close{color:inherit;cursor:pointer}
 .trigger{
   position:absolute;left:151px;top:8px;width:38px;height:40px;
   padding:0;border:0;background:none;font:500 12px var(--sama-font);
@@ -13,9 +15,10 @@
 .dialog::before{
   content:'';position:absolute;inset:0;pointer-events:none;
   background:
-    linear-gradient(90deg,#fff2 1px,transparent 1px) 18.75% 0/1px 100% no-repeat,
-    linear-gradient(90deg,#fff2 1px,transparent 1px) 37.5% 0/1px 100% no-repeat,
-    linear-gradient(90deg,#fff2 1px,transparent 1px) 56.25% 0/1px 100% no-repeat,
+    linear-gradient(90deg,#fff2 1px,transparent 1px) 15% 0/1px 100% no-repeat,
+    linear-gradient(90deg,#fff2 1px,transparent 1px) 30% 0/1px 100% no-repeat,
+    linear-gradient(90deg,#fff2 1px,transparent 1px) 45% 0/1px 100% no-repeat,
+    linear-gradient(90deg,#fff2 1px,transparent 1px) 60% 0/1px 100% no-repeat,
     linear-gradient(90deg,#fff2 1px,transparent 1px) 75% 0/1px 100% no-repeat,
     linear-gradient(#fff2 1px,transparent 1px) 0 74.78%/100% 1px no-repeat;
 }
@@ -26,7 +29,7 @@
 .close::after{rotate:-45deg}
 .links{
   position:absolute;top:25.11%;left:0;width:100%;min-height:12.78%;
-  display:grid;grid-template-columns:repeat(4,minmax(0,3fr)) minmax(0,4fr);
+  display:grid;grid-template-columns:repeat(5,minmax(0,3fr)) minmax(0,5fr);
   border-block:1px solid #fff2;
 }
 .links a,.index a{color:inherit;text-decoration:none}
@@ -47,7 +50,6 @@
   .identity{left:30px;top:30px}
   .close{right:10px}
   .links{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .links .start{grid-column:1/-1}
   .links a{min-height:68px;border-bottom:1px solid #fff2}
   .index{padding:0 4%;font-size:clamp(7px,2.25vw,11px)}
 }
@@ -69,5 +71,27 @@
 }
 
 @media(max-width:480px){
-  .index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 8px;align-content:center;text-align:center}
+  .index{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px 0;align-content:center;text-align:center}
+  .index a{grid-column:span 3}
+  .index a:nth-child(n+5){grid-column:span 4}
+}
+
+@media(min-width:1025px){
+  .triggerHeader.journalTrigger{
+    --header-unit:min(.069444444vw,.111111111svh);
+    left:calc(12 * var(--header-unit));
+    top:calc(12 * var(--header-unit));
+  }
+  .triggerHeader.journalTrigger > a{
+    left:calc(18 * var(--header-unit));
+    top:calc(18 * var(--header-unit));
+    width:calc(132 * var(--header-unit));
+  }
+  .journalTrigger .trigger{
+    left:calc(151 * var(--header-unit));
+    top:calc(8 * var(--header-unit));
+    width:calc(38 * var(--header-unit));
+    height:calc(40 * var(--header-unit));
+    font-size:calc(12 * var(--header-unit));
+  }
 }
