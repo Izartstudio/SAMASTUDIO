@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import { memo, useState, type CSSProperties } from 'react';
+import { editorialFoundersHandoff } from './founders-scene';
 import { expertiseHandoff } from './project-frame';
 import { phase } from './scroll-story';
 import s from './editorial-sections.module.css';
@@ -14,7 +15,7 @@ const steps = [
 
 function EditorialExpertise({ scroll }: { scroll: number }) {
   const arrival = phase(scroll, expertiseHandoff, 65);
-  const departure = phase(scroll, 1515, 70);
+  const departure = phase(scroll, editorialFoundersHandoff.start, editorialFoundersHandoff.photoClear - editorialFoundersHandoff.start);
   const [selection, setSelection] = useState<{ step: number; at: number } | null>(null);
   const scrollTravel = [1120, 1230, 1340].reduce((sum, start) => sum + phase(scroll, start, 60), 0);
   const travel = selection && Math.abs(scroll - selection.at) < 35 ? selection.step : scrollTravel;

@@ -4,6 +4,7 @@ import FacadeIntroduction, { facadeImage } from './facade-introduction';
 import Philosophy from './philosophy';
 import Expertise from './editorial-expertise';
 import Founders from './editorial-founders';
+import { editorialFoundersHandoff } from './founders-scene';
 import ExpertiseFoundersGrid from './expertise-founders-grid';
 import StudioEnding from './studio-ending';
 import ProjectShowcase from './editorial-projects';
@@ -28,7 +29,7 @@ export default function StudioHome() {
         <FacadeIntroduction scroll={within(scroll, 0, 270)} viewport={viewport} />
         <Philosophy scroll={within(scroll, 150, 270)} facade />
         <ProjectShowcase scroll={within(scroll, 235, expertiseHandoff)} goTo={goTo} />
-        <Expertise scroll={within(scroll, 0, 1585)} />
+        <Expertise scroll={within(scroll, 0, editorialFoundersHandoff.photoClear)} />
         <Founders scroll={within(scroll, 1480, 1885)} />
         {scroll >= expertiseHandoff && <ExpertiseFoundersGrid scroll={Math.min(scroll, expertiseHandoff + 40)} />}
         <StudioEnding scroll={within(scroll, 1800, 2260)} goTo={goTo} />

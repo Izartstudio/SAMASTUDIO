@@ -1,3 +1,5 @@
+export const editorialFoundersHandoff = { start: 1515, photoClear: 1585 };
+
 export const foundersTiming = { start: 1480, grid: 1510, portraits: 1595, complete: 1745, end: 1800 };
 
 export function calmPhase(scroll: number, start: number, duration: number) {
