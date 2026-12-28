@@ -1,0 +1,66 @@
+.ending{
+  --edge-x:calc((1440px - 100vw / var(--board-scale,1)) / 2);
+  --edge-y:calc((900px - 100svh / var(--board-scale,1)) / 2);
+  --pad:2.08%;--green:#7bc77e;
+  position:absolute;left:var(--edge-x);top:var(--edge-y);width:calc(100vw / var(--board-scale,1));height:calc(100svh / var(--board-scale,1));
+  overflow:hidden;pointer-events:none
+}
+.drawing{position:absolute;z-index:6;inset:0 0 calc(50.33% * var(--green-travel));overflow:hidden}
+.diagonal{position:absolute;inset:0;background:#121512;mask-image:linear-gradient(to top,#000 calc(100% * var(--green-rise)),transparent 0);clip-path:polygon(calc(37.64% - 9.3% * var(--green-travel)) 0,100% 0,100% 100%,19.3% 100%)}
+.diagonal::after{content:'';position:absolute;inset:49.67% 17.36% 0 65.07%;background:#0f0f0f;opacity:calc(1 - var(--green-travel))}
+.question,.invitation{position:absolute;left:var(--pad);font:500 33px/36px var(--sama-font);letter-spacing:-.018em}
+.question{z-index:8;top:calc(42.9% - 21.1% * var(--footer));color:color-mix(in srgb,#f7f6f7,#424242 calc(100% * var(--footer)));opacity:var(--detail)}
+.prefooter,.footer{position:absolute;z-index:8;inset:0;pointer-events:none}
+.prefooter{opacity:calc(var(--detail) * (1 - var(--footer)));translate:0 calc(14px * (1 - var(--detail)) - 65px * var(--footer))}
+.ending a{color:inherit;text-decoration:none;pointer-events:auto}
+.ending a:hover{text-decoration:underline;text-underline-offset:.25em}
+.details{margin:0}
+.details>div,.action{position:absolute;bottom:22.2%}
+.details>div:first-child{left:var(--pad)}
+.details>div:nth-child(2){left:30%}
+.details dt,.copyright,.address span{font:400 12px/16px var(--sama-font);color:var(--green);text-transform:uppercase;letter-spacing:0}
+.details dd{margin:10px 0 0;color:#c1c0c1}
+.ending .action,.links a{display:flex;align-items:center;gap:16px;font:500 25px/30px var(--sama-font);letter-spacing:-.025em}
+.ending .action{left:66.74%;color:var(--green)}
+.arrow{position:relative;display:inline-block;width:17px;height:17px;border-top:2px solid;border-right:2px solid;flex:none}
+.arrow::after{content:'';position:absolute;right:0;top:0;width:22px;height:2px;background:currentColor;transform-origin:right top;transform:rotate(-45deg)}
+.footer{opacity:var(--footer)}
+.invitation{top:27%;translate:0 calc(28px * (1 - var(--footer)))}
+.note,.location,.address,.links,.copyright{position:absolute}
+.note,.links{translate:0 calc(46px * (1 - var(--footer)))}
+.address,.location,.copyright{translate:0 calc(64px * (1 - var(--footer)))}
+.note{left:var(--pad);bottom:52.8%;width:215px;color:#c1c0c1}
+.links{left:50%;top:22%;display:grid;justify-items:start;gap:13px}
+.address{left:84.44%;top:22%;display:grid;gap:12px;font-style:normal}
+.address a{display:flex;align-items:center;gap:15px}
+.location{left:84.44%;bottom:52.8%}
+.copyright{left:var(--pad);bottom:24.2%}
+.wordmark{position:absolute;left:-1.55%;width:103.1%;height:25%;top:78.2%;background:var(--green);mask:url('/studio/wordmark.svg') center top/100% 100% no-repeat;translate:0 calc(100% * (1 - var(--wordmark-travel)))}
+.wordmark img{width:100%;height:100%;opacity:0}
+@media(max-width:1024px){
+  .ending{left:0;top:0;width:100%;height:100%;--pad:6%}
+  .question,.invitation{font-size:clamp(21px,6vw,30px);line-height:1.15}
+  .details>div:first-child{left:6%}
+  .details>div:nth-child(2){left:51%}
+  .ending .action{left:6%;bottom:12%;font-size:21px}
+  .drawing{bottom:calc(32% * var(--green-travel))}
+  .invitation{top:27%}
+  .links{left:55%;right:5%;top:35%;gap:7px}
+  .links a{font-size:clamp(15px,4.5vw,20px);line-height:1.1;gap:6px}
+  .links .arrow{scale:.7}
+  .note{left:6%;top:35%;bottom:auto;width:42%;font-size:12px;line-height:1.3}
+  .address{left:6%;top:53%;font-size:12px;gap:4px}
+  .address a{gap:8px}
+  .location{left:55%;bottom:36%;font-size:12px}
+  .copyright{bottom:22%;font-size:10px}
+  .wordmark{top:auto;bottom:-1.5%;height:18vw}
+}
+
+@media(max-width:600px){
+  .diagonal{clip-path:none}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .prefooter,.invitation,.note,.links,.address,.location,.copyright,.wordmark{translate:none}
+  .drawing{--green-travel:var(--footer)}
+}

@@ -1,5 +1,7 @@
 import { mix } from './scroll-story';
 
+export const expertiseHandoff = 1015;
+
 // The prototype uses a cubic ease for both the drawing and its image reveal.
 export function projectPhase(scroll: number, start: number, duration: number) {
   const t = Math.max(0, Math.min(1, (scroll - start) / duration));

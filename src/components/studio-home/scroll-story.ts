@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { dampScroll } from './scroll-motion';
+import { compactScrollPosition, compactStoryPosition, dampScroll } from './scroll-motion';
 
 export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 export const phase = (scroll: number, start: number, duration: number) => {
@@ -31,8 +31,7 @@ export function useScrollStory(compactPeople = false) {
 
     const readTarget = () => {
       const raw = (window.scrollY - metrics.current.top) / metrics.current.height * 100;
-      const mapped = compactPeople && raw > 1745 ? raw <= 1850 ? 1745 + (raw - 1745) * 3 : raw + 210 : raw;
-      return Math.max(0, Math.min(2300, mapped));
+      return Math.max(0, Math.min(compactPeople ? 2090 : 2300, raw));
     };
 
     const tick = (now: number) => {
@@ -40,8 +39,9 @@ export function useScrollStory(compactPeople = false) {
       // Time-based damping behaves the same at 60, 90, 120 and 144 Hz.
       const elapsed = lastTime ? Math.min(64, now - lastTime) : 1000 / 60;
       lastTime = now;
-      current = dampScroll(current, target, elapsed, motion.matches);
-      setScroll(current);
+      target = readTarget();
+      current = dampScroll(current, target, elapsed, motion.matches, compactPeople ? 64 : 90);
+      setScroll(compactPeople ? compactStoryPosition(current) : current);
       if (current !== target) animationFrame = requestAnimationFrame(tick);
       else lastTime = 0;
     };
@@ -50,7 +50,6 @@ export function useScrollStory(compactPeople = false) {
     };
     const onScroll = () => {
       if (!initialized) return;
-      target = readTarget();
       schedule();
     };
     const measure = () => {
@@ -108,7 +107,7 @@ export function useScrollStory(compactPeople = false) {
     if (!story.current) return;
     const { top, height } = metrics.current;
     const logical = destinations[destination];
-    const physical = compactPeople && logical > 1745 ? logical <= 2060 ? 1745 + (logical - 1745) / 3 : logical - 210 : logical;
+    const physical = compactPeople ? compactScrollPosition(logical) : logical;
     window.scrollTo({
       top: top + (height || window.innerHeight) * physical / 100,
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',

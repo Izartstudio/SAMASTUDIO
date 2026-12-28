@@ -1,7 +1,9 @@
 /* eslint-disable @next/next/no-img-element */
 import { memo, useState, type CSSProperties } from 'react';
-import { mix, phase } from './scroll-story';
+import { expertiseHandoff } from './project-frame';
+import { phase } from './scroll-story';
 import s from './editorial-sections.module.css';
+import layout from './post-projects.module.css';
 
 const steps = [
   { title: 'read the room', label: 'SITE & LISTENING', copy: 'we start with the site and the routines a home needs to hold.', image: '/studio/hero.jpg', alt: 'Light falling into a timber-lined corridor' },
@@ -11,50 +13,37 @@ const steps = [
 ];
 
 function EditorialExpertise({ scroll }: { scroll: number }) {
-  const arrival = phase(scroll, 935, 30);
-  const settle = phase(scroll, 970, 95);
-  const [selection, setSelection] = useState<{ step: number; at: number; pinned: boolean } | null>(null);
-  const previewing = selection !== null && Math.abs(scroll - selection.at) < 35;
+  const arrival = phase(scroll, expertiseHandoff, 65);
+  const departure = phase(scroll, 1515, 70);
+  const [selection, setSelection] = useState<{ step: number; at: number } | null>(null);
   const scrollTravel = [1120, 1230, 1340].reduce((sum, start) => sum + phase(scroll, start, 60), 0);
-  const travel = previewing ? selection.step : scrollTravel;
-  const transitions = [0, 1, 2].map(index => Math.max(0, Math.min(1, travel - index)));
-  const preview = (step: number, pinned = false) => setSelection({ step, at: scroll, pinned });
+  const travel = selection && Math.abs(scroll - selection.at) < 35 ? selection.step : scrollTravel;
   const current = Math.round(travel);
-  const tone = transitions[1];
-  const departure = phase(scroll, 1480, 45);
-  const release = phase(scroll, 1505, 60);
-  const weights = steps.map((_, index) => Math.max(0, 1 - Math.abs(travel - index)));
-  const paper = Math.round(mix(245, 13, tone));
-  const ink = Math.round(mix(25, 247, tone));
-  const visible = scroll >= 935 && scroll < 1565;
-  return <section className={`${s.viewport} ${s.process}`} data-preview={previewing ? 'true' : undefined} aria-label="Our process — from site to build" aria-hidden={!visible} inert={!visible} style={{
-    display: visible ? undefined : 'none', opacity: arrival * (1 - release),
+  const tone = Math.max(0, Math.min(1, travel - 1));
+  const visible = scroll >= expertiseHandoff && departure < 1;
+  return <section className={`${s.viewport} ${layout.expertise}`} data-expertise-light={visible && tone < .5} aria-label="Expertise" hidden={!visible} inert={!visible || arrival < .5 || departure > .5} style={{
+    '--arrival': arrival,
     '--departure': departure,
-    '--step-travel': travel,
-    '--settle': settle, '--paper': `rgb(${paper} ${paper} ${paper - Math.round(5 * (1 - tone))})`,
-    '--process-ink': `rgb(${ink} ${ink} ${ink})`,
-    '--process-muted': `rgb(${Math.round(mix(104, 174, tone))} ${Math.round(mix(104, 174, tone))} ${Math.round(mix(99, 167, tone))})`,
-    '--process-accent': tone > .5 ? '#a3b9a6' : '#2D5F46',
+    '--tone': tone,
   } as CSSProperties}>
-    <div className={s.processImage}>
-      <img className={s.processPhoto} src="/studio/kashi-nivas.jpg" alt="The timber screens and terraces of Kashi Nivas" width="1200" height="800" style={{ opacity: 1 - phase(scroll, 1040, 40) }} />
-      {steps.map((step, index) => <img key={step.title} className={s.processPhoto} src={step.image} alt={step.alt} width="1200" height="800" aria-hidden={index !== current} style={{
-        // Keep the outgoing photograph opaque under the incoming one.
-        opacity: (index === 0 ? 1 : transitions[index - 1]) * phase(scroll, 1040, 40),
-        transform: `scale(${1 + .025 * (1 - weights[index])})`,
+    <div className={layout.expertisePhoto}>
+      {steps.map((step, index) => <img key={step.title} src={step.image} alt={step.alt} aria-hidden={index !== current} style={{
+        opacity: (index === 0 ? 1 : phase(travel, index - 1, 1)),
       }} />)}
-      <div className={s.processShade} />
-      <span className={s.imageCoordinate}>SAMA / SITE TO BUILD</span>
     </div>
-    <div className={s.processHeading} style={{ opacity: settle * (1 - departure), transform: `translateY(${24 * (1 - settle)}px)` }}><p className={s.mono}>EXPERTISE +</p><h2>one practice,<br />from site to build.</h2></div>
-    <div className={s.processSteps} style={{ opacity: settle * (1 - departure) }} onMouseLeave={() => setSelection(value => value?.pinned ? value : null)} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node)) setSelection(value => value?.pinned ? value : null); }}>
-      {steps.map((step, index) => <article className={s.processStep} key={step.title} aria-label={`0${index + 1} ${step.title}`} onMouseEnter={() => preview(index)} style={{ '--weight': weights[index] } as CSSProperties}>
-        <div className={s.stepRule} aria-hidden="true" />
-        <div className={s.stepHeading}><span className={s.stepNumber}>0{index + 1}</span><h3><button type="button" aria-pressed={current === index} onFocus={() => preview(index)} onClick={() => preview(index, true)}>{step.title}</button></h3><span className={s.stepCross} aria-hidden="true">+</span></div>
-        <div className={s.stepCopy} style={{ gridTemplateRows: `${weights[index]}fr` }}><div><p>{step.copy}</p><span className={s.stepLabel}>{step.label}</span></div></div>
-      </article>)}
+    <div className={layout.expertiseContent} style={{ opacity: phase(scroll, expertiseHandoff, 70) * (1 - departure) }}>
+      <div className={layout.stepList} aria-label="Expertise steps">
+        {steps.map((step, index) => <button key={step.title} type="button" aria-pressed={index === current} onClick={() => setSelection({ step: index, at: scroll })}>{step.title}<span aria-hidden="true" /></button>)}
+      </div>
+      {steps.map((step, index) => {
+        const opacity = 1 - phase(Math.abs(travel - index), 0, .42);
+        return <div key={step.title} className={layout.stepDetails} data-step={index} aria-hidden={opacity === 0} style={{ opacity, visibility: opacity === 0 ? 'hidden' : undefined }}>
+          <p className={layout.label}>{step.label}</p><p>{step.copy}</p>
+        </div>;
+      })}
+      <p className={layout.count}>0{current + 1}/04</p>
+      <div className={layout.expertiseTag}><h2 className={layout.label}>Expertise</h2><span>one practice,</span><span>from site, to build.</span></div>
     </div>
-    <div className={s.processFoot} style={{ opacity: settle * (1 - departure) }}><span className={`${s.mono} ${s.stepCounter}`} aria-label={`Step ${current + 1} of 4`}><span className={s.numberWindow}><span className={s.numberRoll} style={{ transform: `translate3d(0,${-travel * 16}px,0)` }}>{steps.map((step, index) => <span key={step.title}>0{index + 1}</span>)}</span></span><span>/ 04</span></span><p>considered on paper.<br />resolved in the making.</p><span className={s.footCross} aria-hidden="true">+</span></div>
   </section>;
 }
 

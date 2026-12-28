@@ -11,8 +11,7 @@ function StudioPreloader({ entrance }: { entrance: 'pending' | 'playing' | 'comp
           <rect width="100%" height="100%" fill="white" />
           <svg className={s.aperture} viewBox="0 0 1000 1000" preserveAspectRatio="none">
             <g className={s.imageReveal} fill="black">
-              <path className={s.desktopOutline} d="M281.5 0H1000V1000H820.02V587.9H496.25V1000H0Z" />
-              <path className={s.mobileOutline} d="M281.5 0H1000V1000H872.09V571.43H500V1000H0Z" />
+              <rect width="1000" height="1000" />
             </g>
           </svg>
         </mask>
@@ -21,8 +20,7 @@ function StudioPreloader({ entrance }: { entrance: 'pending' | 'playing' | 'comp
     </svg>
     <div className={s.corner}><img src="/studio/wordmark.svg" alt="" width="208" height="31" /></div>
     <svg className={s.drawing} viewBox="0 0 1000 1000" preserveAspectRatio="none" fill="none">
-      <path className={s.desktopOutline} pathLength="1" d="M281.5 0H1000V1000H820.02V587.9H496.25V1000H0Z" />
-      <path className={s.mobileOutline} pathLength="1" d="M281.5 0H1000V1000H872.09V571.43H500V1000H0Z" />
+      <path pathLength="1" d="M1 1H999V999H1Z" />
     </svg>
     <div className={s.bottom}><span>A CONSIDERED PRACTICE.</span><span className={s.rule} /><span>NEW DELHI — INDIA</span></div>
   </div>;

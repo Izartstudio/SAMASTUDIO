@@ -1,16 +1,23 @@
 /* eslint-disable @next/next/no-img-element */
 import { memo, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
-import OriginalProjectShowcase from './project-showcase';
 import { projectStudies } from './showcase-scene';
-import { mix, phase } from './scroll-story';
+import { expertiseHandoff } from './project-frame';
+import type { Destination } from './scroll-story';
+import layout from './selected-projects.module.css';
+import { phase } from './scroll-story';
 import s from './editorial-sections.module.css';
 
 // One pinned frame carries the photograph and negative space between projects.
+const photographs = [
+  { ...projectStudies[0], image: '/studio/earthy-bedroom.webp', alt: 'An ochre bedroom framed by timber screens' },
+  ...projectStudies.slice(1),
+];
+
 const changeovers = [490, 635, 780];
 const changeoverDurations = [65, 90, 65];
-export const projectTravel = (scroll: number) => changeovers.reduce((value, start, index) => value + phase(scroll, start, changeoverDurations[index]), 0);
+const projectTravel = (scroll: number) => changeovers.reduce((value, start, index) => value + phase(scroll, start, changeoverDurations[index]), 0);
 
-function EditorialProjects({ scroll }: { scroll: number }) {
+function EditorialProjects({ scroll, goTo }: { scroll: number; goTo: (destination: Destination) => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const sourceFrame = useRef<HTMLButtonElement>(null);
   const imageFrame = useRef<HTMLDivElement>(null);
@@ -62,28 +69,15 @@ function EditorialProjects({ scroll }: { scroll: number }) {
   const expansion = phase(scroll, 362, 58);
   const travel = projectTravel(scroll);
   const current = Math.round(travel);
-  const spreadStyle = (index: number): CSSProperties => {
-    const incoming = index === 0 ? 1 : phase(scroll, changeovers[index - 1], changeoverDurations[index - 1]);
-    const outgoing = index === 3 ? 0 : phase(scroll, changeovers[index], changeoverDurations[index]);
-    return {
-      zIndex: index,
-      opacity: incoming * (1 - outgoing),
-      visibility: incoming === 0 || outgoing === 1 ? 'hidden' : 'visible',
-      '--content': (index === 0 ? phase(expansion, .8, .2) : phase(incoming, .45, .55)) * (1 - phase(outgoing, 0, .45)),
-    } as CSSProperties;
-  };
-  // The second spread leaves the right half open. The third carries that
-  // same open area downward into its caption cutout as the photograph grows.
-  const frame = phase(travel, 0, 1) * (1 - phase(travel, 1, 1));
-  const third = phase(travel, 1, 1);
-  const paper = Math.round(mix(13, 245, frame));
-  const openSpace = phase(travel, 0, 1);
-  const closeSpace = phase(travel, 2, 1);
-  const voidLeft = travel <= 1 ? mix(100, 52, openSpace) : mix(52, 100, closeSpace);
-  const voidTop = mix(0, 57, third);
-  const mobileVoidLeft = travel <= 1 ? mix(100, 70, openSpace) : mix(mix(70, 26, third), 100, closeSpace);
-  const handoff = phase(scroll, 925, 45);
-  const visible = scroll >= 362 && scroll < 980;
+  const arrival = phase(scroll, 235, 65);
+  const paperEntry = phase(scroll, changeovers[0], changeoverDurations[0]);
+  const paperShift = phase(scroll, changeovers[1], changeoverDurations[1]);
+  const paperExpand = phase(scroll, changeovers[2], changeoverDurations[2]);
+  const exit = phase(scroll, 935, expertiseHandoff - 935);
+  const captionExit = phase(scroll, 935, (expertiseHandoff - 935) * .38);
+  const cut = phase(scroll, 875, 45);
+  const overviewVisible = scroll >= 235 && expansion < 1;
+  const visible = scroll >= 362 && exit < 1;
   const open = (index: number) => {
     const source = sourceFrame.current;
     if (!source || preview) return;
@@ -120,71 +114,50 @@ function EditorialProjects({ scroll }: { scroll: number }) {
     ], { duration: reduce ? 0 : 580, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both' }));
     void animation.finished.then(() => setPreview(null)).catch(() => {});
   };
-  const renderCaption = (index: number) => <div className={s.projectCaption}>
-    <p className={s.mono}>0{index + 1} / 04 <span>{index === 3 ? 'ARCHITECTURE' : 'INTERIORS'}</span></p>
-    <button type="button" onClick={() => open(index)}><h3>{projectStudies[index].name}</h3><span aria-hidden="true">↗</span></button>
-    <p className={s.description}>{projectStudies[index].description}</p>
-    <button type="button" className={s.viewWork} onClick={() => open(index)}>VIEW WORK ++</button>
-  </div>;
   return <>
-    {scroll >= 258 && scroll < 420 && <OriginalProjectShowcase scroll={Math.min(scroll, 362)} />}
-    <section className={`${s.viewport} ${s.projectPortal}`} aria-label="Selected projects" aria-hidden={!visible} inert={!visible} style={{
-      '--open': expansion,
-      display: visible ? undefined : 'none',
-      '--handoff': handoff,
-      '--frame': frame,
-      '--third': third,
-      '--void-left': `${voidLeft}%`,
-      '--void-top': `${voidTop}%`,
-      '--mobile-void-left': `${mobileVoidLeft}%`,
-      '--void-opacity': openSpace,
-      '--project-surface': `rgb(${paper} ${paper} ${paper - Math.round(frame * 5)})`,
+    <section className={`${s.viewport} ${layout.overview}`} aria-label="Projects" hidden={!overviewVisible} inert={!overviewVisible || arrival === 0 || expansion > 0} style={{ '--overview-rise': arrival, opacity: 1 - expansion } as CSSProperties}>
+      <div className={layout.overviewGrid} aria-hidden="true" />
+      <p className={layout.overviewLabel}>Projects</p>
+      <img className={layout.overviewPhoto} src="/studio/projects-overview.webp" alt="A timber chair beside a curtained bedroom window" width="376" height="394" />
+      <img className={layout.overviewBedroom} src={photographs[0].image} alt={photographs[0].alt} width="360" height="394" />
+      <h2>selected spaces,<br /> shaped by their site.</h2>
+      <p className={layout.overviewCopy}>every project starts with where it stands: its light, its climate and the way people live there. the design follows from that.</p>
+      <button type="button" className={layout.overviewLink} onClick={() => goTo('showcase')}>view selected work <span aria-hidden="true">↗</span></button>
+    </section>
+    <section className={`${s.viewport} ${layout.showcase}`} aria-label="Selected projects" hidden={!visible} inert={!visible || exit > .5} style={{
+      '--expand': expansion,
+      '--cut': cut,
+      '--paper-cover': exit,
+      '--paper-entry': paperEntry,
+      '--paper-shift': paperShift,
+      '--paper-expand': paperExpand,
     } as CSSProperties}>
-      <button ref={sourceFrame} type="button" className={s.sharedProjectFrame} aria-label={`Explore ${projectStudies[current].name}`} onClick={() => open(current)}>
-        {projectStudies.map((project, index) => <img key={project.name} src={project.image} alt="" width="1200" height="800" style={{
+      <button ref={sourceFrame} type="button" className={layout.photographs} aria-label={`Explore ${photographs[current].name}`} onClick={() => open(current)}>
+        {photographs.map((project, index) => <img key={project.name} src={project.image} alt="" width="1200" height="800" style={{
           transform: `translate3d(${(index - travel) * 100}%,0,0)`,
           visibility: Math.abs(index - travel) <= 1 ? 'visible' : 'hidden',
         }} />)}
-        <span className={s.frameHoverCue}>EXPLORE WORK <span aria-hidden="true">↗</span></span>
       </button>
-      <div className={s.sharedProjectVoid} aria-hidden="true" />
-      <div className={s.projectFlow}>
-        <article className={`${s.spread} ${s.fullBleed} ${s.earthy}`} aria-label={`Earthy extent — ${projectStudies[0].alt}`} aria-hidden={current !== 0} inert={current !== 0} style={spreadStyle(0)}>
-          <div className={s.photoShade} />
-          <div className={s.photoGrid} aria-hidden="true"><i /><i /><i /></div>
-          <p className={`${s.mono} ${s.spreadLabel}`}>SELECTED SPACES / 01—04</p>
-          {renderCaption(0)}
-          <p className={s.edgeNote}>ochre / timber / light</p>
-        </article>
-        <article className={`${s.spread} ${s.paperSpread}`} aria-label={`Twin homes — ${projectStudies[1].alt}`} aria-hidden={current !== 1} inert={current !== 1} style={spreadStyle(1)}>
-          <div className={s.paperGrid} aria-hidden="true"><i /><i /><i /></div>
-          <p className={`${s.mono} ${s.spreadLabel}`}>02 / THE SPACES IN BETWEEN</p>
-          <h2 className={s.editorialTitle}>room for<br /><span>the rituals.</span></h2>
-
-          {renderCaption(1)}
-          <span className={s.surveyCross} aria-hidden="true">+</span>
-        </article>
-        <article className={`${s.spread} ${s.fullBleed} ${s.ruya}`} aria-label={`House of ruya — ${projectStudies[2].alt}`} aria-hidden={current !== 2} inert={current !== 2} style={spreadStyle(2)}>
-          <div className={s.photoShade} />
-          <p className={`${s.mono} ${s.spreadLabel}`}>03 / A STUDY IN LIGHT</p>
-          <h2 className={s.ruyaTitle}>a little room<br />for light.</h2>
-          <div className={s.ruyaNotch}>{renderCaption(2)}</div>
-          <div className={s.ruyaRule} aria-hidden="true" />
-        </article>
-        <article className={`${s.spread} ${s.fullBleed} ${s.kashi}`} aria-label={`Kashi nivas — ${projectStudies[3].alt}`} aria-hidden={current !== 3} inert={current !== 3} style={spreadStyle(3)}>
-          <div className={s.photoShade} />
-          <div className={s.photoGrid} aria-hidden="true"><i /><i /><i /></div>
-          <div className={s.kashiContent} style={{ opacity: 1 - handoff, transform: `translateY(${-handoff * 24}px)` }}><p className={`${s.mono} ${s.spreadLabel}`}>04 / FROM PLACE TO PRACTICE</p>{renderCaption(3)}<p className={s.nextChapter}>behind every space,<br /><span>a way of making.</span><b aria-hidden="true">↓</b></p></div>
-        </article>
-      </div>
-      <div className={`${s.projectIndex} ${current === 1 ? s.projectIndexLight : ''}`} aria-label={`Project ${current + 1} of 4`}>
-        <span className={s.numberWindow}><span className={s.numberRoll} style={{ transform: `translate3d(0,${-travel * 16}px,0)` }}>{projectStudies.map((project, index) => <span key={project.name}>0{index + 1}</span>)}</span></span><span>/ 04</span>
-      </div>
+      <div className={layout.projectPaper} aria-hidden="true" />
+      {photographs.map((project, index) => {
+        const distance = Math.abs(travel - index);
+        const arrival = phase(expansion, .65, .35);
+        const captionOpacity = (1 - phase(distance, 0, .42)) * arrival * (1 - captionExit);
+        return <article key={project.name} className={layout.spread} data-project={index} aria-label={project.name} aria-hidden={captionOpacity === 0} inert={captionOpacity === 0}>
+          <div className={layout.projectGrid} aria-hidden="true" style={{ opacity: Math.max(0, 1 - distance) * arrival * (1 - exit) }} />
+          <div className={layout.caption} style={{ opacity: captionOpacity, visibility: captionOpacity === 0 ? 'hidden' : undefined }}>
+            <p className={layout.projectCount}>0{index + 1}/04</p>
+            {index < 3 && <p className={layout.projectLabel}>Interiors</p>}
+            <h2 className={layout.projectHeading}><button type="button" onClick={() => open(index)}>{project.name}<span aria-hidden="true" /></button></h2>
+            <p className={layout.projectDescription}>{project.description}</p>
+          </div>
+        </article>;
+      })}
     </section>
     <dialog ref={dialog} className={s.preview} aria-labelledby="showcase-preview-title" onCancel={event => { event.preventDefault(); close(); }} onClick={event => { if (event.target === event.currentTarget) close(); }}>
       <div className={s.previewTop}><p className={s.mono}>SELECTED WORK / 0{selected + 1}</p><button type="button" aria-label="Close project preview" onClick={close}>Close ×</button></div>
-      <div ref={imageFrame} className={s.previewImage}>{projectStudies.map((project, index) => <img key={project.name} src={project.image} alt={index === selected ? project.alt : ''} aria-hidden={index !== selected} width="1200" height="800" style={{ transform: `translate3d(${(index - selected) * 100}%,0,0)` }} />)}</div>
-      <div className={s.previewCaption}><h2 id="showcase-preview-title">{projectStudies[selected].name}</h2><p>{projectStudies[selected].description}</p></div>
+      <div ref={imageFrame} className={s.previewImage}>{photographs.map((project, index) => <img key={project.name} src={project.image} alt={index === selected ? project.alt : ''} aria-hidden={index !== selected} width="1200" height="800" style={{ transform: `translate3d(${(index - selected) * 100}%,0,0)` }} />)}</div>
+      <div className={s.previewCaption}><h2 id="showcase-preview-title">{photographs[selected].name}</h2><p>{photographs[selected].description}</p></div>
     </dialog>
   </>;
 }
