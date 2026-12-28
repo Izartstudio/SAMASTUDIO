@@ -22,8 +22,6 @@
 .details dd{margin:10px 0 0;color:#c1c0c1}
 .ending .action,.links a{display:flex;align-items:center;gap:16px;font:500 25px/30px var(--sama-font);letter-spacing:-.025em}
 .ending .action{left:66.74%;color:var(--green)}
-.arrow{position:relative;display:inline-block;width:17px;height:17px;border-top:2px solid;border-right:2px solid;flex:none}
-.arrow::after{content:'';position:absolute;right:0;top:0;width:22px;height:2px;background:currentColor;transform-origin:right top;transform:rotate(-45deg)}
 .footer{opacity:var(--footer)}
 .invitation{top:27%;translate:0 calc(28px * (1 - var(--footer)))}
 .note,.location,.address,.links,.copyright{position:absolute}
@@ -47,7 +45,6 @@
   .invitation{top:27%}
   .links{left:55%;right:5%;top:35%;gap:7px}
   .links a{font-size:clamp(15px,4.5vw,20px);line-height:1.1;gap:6px}
-  .links .arrow{scale:.7}
   .note{left:6%;top:35%;bottom:auto;width:42%;font-size:12px;line-height:1.3}
   .address{left:6%;top:53%;font-size:12px;gap:4px}
   .address a{gap:8px}

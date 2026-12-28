@@ -62,8 +62,7 @@
 .projectHeading{left:73.05%;bottom:52.1%;font-size:50px;line-height:1.12;font-weight:500;letter-spacing:-.016em}
 .projectHeading button{display:flex;align-items:center;gap:.4em;padding:0;border:0;background:none;line-height:inherit;letter-spacing:inherit;font:inherit;color:inherit;white-space:nowrap;pointer-events:auto}
 .projectHeading button:hover span{transform:translate(2px,-2px)}
-.projectHeading span{position:relative;width:.64em;height:.64em;border-top:.065em solid;border-right:.065em solid;transition:transform .2s ease}
-.projectHeading span::before{content:'';position:absolute;right:0;top:0;width:.82em;height:.065em;background:currentColor;transform-origin:right top;transform:rotate(-45deg)}
+.projectHeading span{transition:transform .2s ease}
 .projectDescription{left:51.67%;bottom:52.5%;width:260px;font-size:17px;line-height:19px;letter-spacing:-.025em}
 .spread:not([data-project="0"]){color:#0f0f0f}
 .spread:is([data-project="1"],[data-project="2"]) .projectCount{color:#fff}
@@ -73,7 +72,7 @@
 .spread[data-project="0"] .projectDescription{left:73.26%;bottom:27.55%;width:185px}
 .spread[data-project="3"] .projectHeading{left:calc(58.3% + .4% * var(--cut));bottom:53%}
 .spread[data-project="3"] .projectDescription{left:70.9%;top:2.25%;bottom:auto;width:130px}
-.spread[data-project="3"] .projectCount{left:57.8%;top:17.7%;color:color-mix(in srgb,#0f0f0f,#fff calc(100% * var(--cut)))}
+.spread[data-project="3"] .projectCount{left:calc(57.8% + 8% * var(--cut));top:17.7%;color:#0f0f0f}
 
 @media(max-width:1024px){
   .overviewGrid{--grid-x1:7%;--grid-x2:50%;--grid-x3:93%;--grid-x4:100%;--grid-y1:25%;--grid-y2:51%;--grid-y3:79%}
@@ -102,14 +101,21 @@
   .spread[data-project="0"] .projectCount{top:39%}
   .spread[data-project="0"] .projectDescription{bottom:29%;width:65%}
   .spread[data-project="3"] .projectDescription{left:35%;top:12%;width:55%}
-  .spread[data-project="3"] .projectCount{left:24%;top:30%}
+  .spread[data-project="3"] .projectCount{left:35%;top:30%}
 }
 @media(max-width:600px){
   .overview,.showcase{
     --project-left:7%;--project-middle:50%;--project-right:93%;
     --card-left:25%;--card-divider:54%;--card-top:27%;--card-bottom:61%;
     --card-pad:clamp(9px,2.7vw,17px);
-    --overview-top:19%;--overview-split:39%;--overview-bottom:59%;
+    --overview-top:21%;--overview-split:39%;--overview-bottom:57%;
+    --overview-gap:clamp(8px,2.5vw,14px);
+    --overview-row-shift:clamp(4px,1.5vw,8px);
+    --overview-image-left:calc(var(--project-left) + 7%);
+    --overview-image-right:calc(var(--project-right) - 7%);
+    --overview-image-top:calc(var(--overview-top) + clamp(14px,6vw,30px));
+    --overview-image-bottom:calc(var(--overview-bottom) - clamp(14px,6vw,30px));
+    --overview-second-top:calc(var(--overview-split) + var(--overview-gap) / 2);
   }
   .overviewGrid{
     --grid-x1:var(--project-left);--grid-x2:var(--project-right);--grid-x3:100%;--grid-x4:100%;
@@ -117,10 +123,10 @@
   }
   .overviewLabel{left:var(--project-left);bottom:calc(100% - var(--overview-top) + 10px)}
   .overview .overviewPhoto,.overview .overviewBedroom{
-    left:var(--project-left);width:calc(var(--project-right) - var(--project-left));
+    left:var(--overview-image-left);width:calc(var(--overview-image-right) - var(--overview-image-left));
   }
-  .overview .overviewPhoto{top:var(--overview-top);height:calc(var(--overview-split) - var(--overview-top))}
-  .overview .overviewBedroom{top:var(--overview-split);height:calc(var(--overview-bottom) - var(--overview-split))}
+  .overview .overviewPhoto{top:calc(var(--overview-image-top) - var(--overview-row-shift));height:calc(var(--overview-split) - var(--overview-image-top) - var(--overview-gap) / 2)}
+  .overview .overviewBedroom{top:calc(var(--overview-second-top) + var(--overview-row-shift));height:calc(var(--overview-image-bottom) - var(--overview-second-top))}
   .overview h2,.overviewCopy{
     left:var(--project-left);width:calc(var(--project-right) - var(--project-left));bottom:auto;
   }
@@ -129,10 +135,10 @@
   .overviewCopy{top:69%;font-size:clamp(12px,3.4vw,16px)}
   .overviewLink{left:var(--project-left);right:calc(100% - var(--project-right));top:81%;height:7%}
   .photographs{
-    inset:calc(var(--overview-split) * (1 - var(--expand)))
-      calc((100% - var(--project-right)) * (1 - var(--expand)))
-      calc((100% - var(--overview-bottom)) * (1 - var(--expand)))
-      calc(var(--project-left) * (1 - var(--expand)));
+    inset:calc((var(--overview-second-top) + var(--overview-row-shift)) * (1 - var(--expand)))
+      calc((100% - var(--overview-image-right)) * (1 - var(--expand)))
+      calc((100% - var(--overview-image-bottom) - var(--overview-row-shift)) * (1 - var(--expand)))
+      calc(var(--overview-image-left) * (1 - var(--expand)));
   }
 
   .spread[data-project] .projectGrid{
@@ -141,12 +147,11 @@
   }
   .projectPaper{
     left:calc(var(--card-left) * (1 - var(--paper-cover)));
-    right:calc((100% - var(--project-right)) * (1 - var(--paper-cover)));
+    right:calc((100% - var(--project-right)) * (1 - var(--paper-expand)) * (1 - var(--paper-cover)));
     top:calc(var(--card-top) * (1 - var(--paper-expand)));
     bottom:calc((100% - var(--card-bottom) + 10% * var(--paper-expand)) * (1 - var(--paper-cover)));
   }
   .projectHeading button{white-space:normal;text-align:left}
-  .projectHeading span{flex:none}
   .spread:is([data-project="1"],[data-project="2"]) :is(.projectCount,.projectLabel,.projectHeading){
     left:calc(var(--card-left) + var(--card-pad));
   }
@@ -168,4 +173,45 @@
 }
 @media(prefers-reduced-motion:reduce){
   .projectHeading span{transition:none}
+}
+
+@media (601px <= width <= 1024px) {
+  .showcase{
+    --tablet-card-left:22%;--tablet-card-split:56%;--tablet-card-right:94%;
+    --tablet-card-top:27%;--tablet-card-bottom:58%;--tablet-card-pad:clamp(14px,2.5vw,26px);
+  }
+  .spread[data-project] .projectGrid{
+    --grid-x1:var(--tablet-card-left);--grid-x2:var(--tablet-card-split);
+    --grid-x3:75%;--grid-x4:var(--tablet-card-right);
+    --grid-y1:var(--tablet-card-top);--grid-y2:var(--tablet-card-bottom);--grid-y3:79%;
+  }
+  .projectPaper{
+    left:calc(var(--tablet-card-left) * (1 - var(--paper-cover)));
+    right:calc((100% - var(--tablet-card-right)) * (1 - var(--paper-expand)) * (1 - var(--paper-cover)));
+    top:calc(var(--tablet-card-top) * (1 - var(--paper-expand)));
+    bottom:calc((100% - var(--tablet-card-bottom) + 7% * var(--paper-expand)) * (1 - var(--paper-cover)));
+  }
+  .spread:is([data-project="1"],[data-project="2"]) :is(.projectCount,.projectLabel,.projectHeading){
+    left:calc(var(--tablet-card-left) + var(--tablet-card-pad));
+  }
+  .spread:is([data-project="1"],[data-project="2"]) .projectCount{
+    top:auto;bottom:calc(100% - var(--tablet-card-top) + 10px);
+  }
+  .spread:is([data-project="1"],[data-project="2"]) .projectLabel{top:calc(var(--tablet-card-top) + 16px)}
+  .spread:is([data-project="1"],[data-project="2"]) :is(.projectHeading,.projectDescription){
+    top:calc(var(--tablet-card-top) + 12%);bottom:auto;
+  }
+  .spread:is([data-project="1"],[data-project="2"]) .projectHeading{
+    width:calc(var(--tablet-card-split) - var(--tablet-card-left) - 2 * var(--tablet-card-pad));
+    font-size:clamp(25px,4vw,40px);
+  }
+  .projectHeading button{white-space:normal;text-align:left}
+  .spread:is([data-project="1"],[data-project="2"]) .projectDescription{
+    left:calc(var(--tablet-card-split) + var(--tablet-card-pad));
+    width:calc(var(--tablet-card-right) - var(--tablet-card-split) - 2 * var(--tablet-card-pad));
+  }
+  .spread[data-project="0"] .projectCount{top:auto;bottom:calc(55% + 12px)}
+  .spread[data-project="0"] :is(.projectHeading,.projectDescription){top:45%;bottom:auto}
+  .spread[data-project="0"] .projectDescription{left:calc(var(--tablet-card-split) + var(--tablet-card-pad));width:32%}
+  .spread[data-project="3"] .projectHeading{left:calc(var(--tablet-card-left) + var(--tablet-card-pad))}
 }

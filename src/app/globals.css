@@ -85,3 +85,20 @@ html, body { margin: 0; min-height: 100%; }
 body { font-family: var(--sama-font); -webkit-font-smoothing: antialiased; }
 button, input, select, textarea { font: inherit; }
 a { color: inherit; }
+
+.sama-arrow {
+  display: inline-block;
+  flex: none;
+  width: .72em;
+  aspect-ratio: 12 / 13;
+  background-color: currentColor;
+  mask: url("/studio/arrow.svg") center / contain no-repeat;
+}
+
+@media (max-width: 600px) {
+  .sama-arrow {
+    width: .6em;
+    align-self: center;
+    vertical-align: middle;
+  }
+}

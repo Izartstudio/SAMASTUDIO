@@ -122,7 +122,7 @@ function EditorialProjects({ scroll, goTo }: { scroll: number; goTo: (destinatio
       <img className={layout.overviewBedroom} src={photographs[0].image} alt={photographs[0].alt} width="360" height="394" />
       <h2>selected spaces,<br /> shaped by their site.</h2>
       <p className={layout.overviewCopy}>every project starts with where it stands: its light, its climate and the way people live there. the design follows from that.</p>
-      <button type="button" className={layout.overviewLink} onClick={() => goTo('showcase')}>view selected work <span aria-hidden="true">↗</span></button>
+      <button type="button" className={layout.overviewLink} onClick={() => goTo('showcase')}>view selected work <span className="sama-arrow" aria-hidden="true" /></button>
     </section>
     <section className={`${s.viewport} ${layout.showcase}`} aria-label="Selected projects" hidden={!visible} inert={!visible || exit > .5} style={{
       '--expand': expansion,
@@ -148,7 +148,7 @@ function EditorialProjects({ scroll, goTo }: { scroll: number; goTo: (destinatio
           <div className={layout.caption} style={{ opacity: captionOpacity, visibility: captionOpacity === 0 ? 'hidden' : undefined }}>
             <p className={layout.projectCount}>0{index + 1}/04</p>
             {index < 3 && <p className={layout.projectLabel}>Interiors</p>}
-            <h2 className={layout.projectHeading}><button type="button" onClick={() => open(index)}>{project.name}<span aria-hidden="true" /></button></h2>
+            <h2 className={layout.projectHeading}><button type="button" onClick={() => open(index)}>{project.name}<span className="sama-arrow" aria-hidden="true" /></button></h2>
             <p className={layout.projectDescription}>{project.description}</p>
           </div>
         </article>;

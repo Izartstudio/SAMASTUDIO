@@ -52,3 +52,11 @@
   .biography h3{font-size:21px;margin-bottom:4px}
   .biography .role{font-size:9px;margin-bottom:6px}
 }
+
+@media (601px <= width <= 1024px) {
+  .maitrayeeCopy{
+    left:calc(var(--chapter-x2) + var(--tablet-gutter));
+    width:calc(var(--chapter-x3) - var(--chapter-x2) - 2 * var(--tablet-gutter));
+  }
+  .sidCopy{left:calc(var(--chapter-x1) + var(--tablet-gutter));width:calc(var(--chapter-x2) - var(--chapter-x1) - 2 * var(--tablet-gutter))}
+}

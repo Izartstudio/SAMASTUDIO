@@ -84,9 +84,9 @@ function StudioMenu({ goTo }: { goTo: (destination: Destination) => void }) {
         <span aria-hidden="true">+ +</span>
       </div>
       <nav className={s.links} aria-label="Studio navigation">
-        {links.map(([label, destination]) => <a key={destination} href={`#${destination}`} onClick={event => { event.preventDefault(); navigate(destination); }}>{label}<span className={s.arrow} aria-hidden="true" /></a>)}
-        <Link href="/media-and-publications" onNavigate={event => { event.preventDefault(); close(() => router.push('/media-and-publications')); }}>media &amp; publications<span className={s.arrow} aria-hidden="true" /></Link>
-        <a className={s.start} href="mailto:hello@sa-ma.in" onClick={() => close()}>start a project<span className={s.arrow} aria-hidden="true" /></a>
+        {links.map(([label, destination]) => <a key={destination} href={`#${destination}`} onClick={event => { event.preventDefault(); navigate(destination); }}>{label}<span className="sama-arrow" aria-hidden="true" /></a>)}
+        <Link href="/media-and-publications" onNavigate={event => { event.preventDefault(); close(() => router.push('/media-and-publications')); }}>media &amp; publications<span className="sama-arrow" aria-hidden="true" /></Link>
+        <a className={s.start} href="mailto:hello@sa-ma.in" onClick={() => close()}>start a project<span className="sama-arrow" aria-hidden="true" /></a>
       </nav>
       <nav className={s.index} aria-label="Section index">
         {facadeTargets.map(target => <a key={target} href={`#${target}`} onClick={event => { event.preventDefault(); navigate(target); }}>{sections[target]}</a>)}

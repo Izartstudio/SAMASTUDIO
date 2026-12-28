@@ -31,14 +31,14 @@ function StudioEnding({ scroll, goTo }: { scroll: number; goTo: (destination: De
         <div><dt>Email</dt><dd><a href="mailto:hello@sa-ma.in">hello@sa-ma.in</a></dd></div>
         <div><dt>Phone</dt><dd><a href="tel:+919013783640">+91-90137 83640</a></dd></div>
       </dl>
-      <a className={s.action} href="mailto:hello@sa-ma.in">get in touch<span className={s.arrow} aria-hidden="true" /></a>
+      <a className={s.action} href="mailto:hello@sa-ma.in">get in touch<span className="sama-arrow" aria-hidden="true" /></a>
     </section>
     <footer className={s.footer} aria-label="SAMA studio footer" inert={progress < .5}>
       <p className={s.invitation}>let’s read it together</p>
       <p className={s.note}>considered design for architecture &amp; interiors, from first sketch to final fix on site.</p>
       <nav className={s.links} aria-label="Footer navigation">
-        {links.map(([label, destination]) => <a key={destination} href={`#${destination}`} onClick={event => { event.preventDefault(); goTo(destination); }}>{label}<span className={s.arrow} aria-hidden="true" /></a>)}
-        <Link href="/media-and-publications">media &amp; publications<span className={s.arrow} aria-hidden="true" /></Link>
+        {links.map(([label, destination]) => <a key={destination} href={`#${destination}`} onClick={event => { event.preventDefault(); goTo(destination); }}>{label}<span className="sama-arrow" aria-hidden="true" /></a>)}
+        <Link href="/media-and-publications">media &amp; publications<span className="sama-arrow" aria-hidden="true" /></Link>
       </nav>
       <address className={s.address}>
         <a href="mailto:hello@sa-ma.in"><span aria-hidden="true">@</span>hello@sa-ma.in</a>

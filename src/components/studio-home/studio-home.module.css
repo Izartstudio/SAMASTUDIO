@@ -570,3 +570,9 @@
   .facadeHeader .wordmark img{transition:filter 360ms ease}
   .facadeIndex :is(button,.indexLink){transition:color 360ms ease}
 }
+
+@media (601px <= width <= 1024px) {
+  .facadeStory .philosophyLabel,.facadeStory .statement{left:calc(7% + 18px)}
+  .facadeStory .statement{width:calc(41% - 36px);font-size:clamp(23px,3.45vw,35px);line-height:1.13}
+  .facadeCopy{max-width:32ch}
+}

@@ -33,7 +33,7 @@ function EditorialExpertise({ scroll }: { scroll: number }) {
     </div>
     <div className={layout.expertiseContent} style={{ opacity: phase(scroll, expertiseHandoff, 70) * (1 - departure) }}>
       <div className={layout.stepList} aria-label="Expertise steps">
-        {steps.map((step, index) => <button key={step.title} type="button" aria-pressed={index === current} onClick={() => setSelection({ step: index, at: scroll })}>{step.title}<span aria-hidden="true" /></button>)}
+        {steps.map((step, index) => <button key={step.title} type="button" aria-pressed={index === current} onClick={() => setSelection({ step: index, at: scroll })}>{step.title}<span className="sama-arrow" aria-hidden="true" /></button>)}
       </div>
       {steps.map((step, index) => {
         const opacity = 1 - phase(Math.abs(travel - index), 0, .42);
