@@ -1,31 +1,16 @@
 .overview,.showcase{isolation:isolate}
 .overview[hidden],.showcase[hidden]{display:none}
 
-.overviewGrid,.projectGrid{
-  position:absolute;inset:0;pointer-events:none;
-  background:
-    linear-gradient(90deg,#fff2 1px,transparent 1px) var(--grid-x1) 0/1px 100% no-repeat,
-    linear-gradient(90deg,#fff2 1px,transparent 1px) var(--grid-x2) 0/1px 100% no-repeat,
-    linear-gradient(90deg,#fff2 1px,transparent 1px) var(--grid-x3) 0/1px 100% no-repeat,
-    linear-gradient(90deg,#fff2 1px,transparent 1px) var(--grid-x4) 0/1px 100% no-repeat,
-    linear-gradient(#fff2 1px,transparent 1px) 0 var(--grid-y1)/100% 1px no-repeat,
-    linear-gradient(#fff2 1px,transparent 1px) 0 var(--grid-y2)/100% 1px no-repeat,
-    linear-gradient(#fff2 1px,transparent 1px) 0 var(--grid-y3)/100% 1px no-repeat;
-}
-.overviewGrid{--grid-x1:25%;--grid-x2:51.18%;--grid-x3:66.46%;--grid-x4:75%;--grid-y1:21.78%;--grid-y2:65.56%;--grid-y3:78.89%}
-.overviewGrid{opacity:var(--overview-rise)}
-.overview .overviewPhoto,.overview .overviewBedroom,.overviewLink{clip-path:inset(calc(100% * (1 - var(--overview-rise))) 0 0)}
-.overviewLabel,.overview h2,.overviewCopy{opacity:var(--overview-rise);translate:0 calc(16px * (1 - var(--overview-rise)))}
 .overview .overviewPhoto,.overview .overviewBedroom{position:absolute;top:21.78%;height:43.78%}
 .overview .overviewPhoto{left:25%;width:26.18%}
 .overview .overviewBedroom{left:75%;width:25%}
 .overviewLabel,.projectLabel,.projectCount{font-size:12px;line-height:16px;letter-spacing:0}
-.overviewLabel,.projectLabel{color:#7bc77e;text-transform:uppercase}
+.overviewLabel,.projectLabel{color:var(--accent, #3A783F);text-transform:uppercase}
 .overviewLabel{position:absolute;left:26.74%;bottom:80.44%}
 .overview h2{position:absolute;left:2.08%;top:67.8%;font-size:33px;font-weight:500;line-height:36px;letter-spacing:-.016em}
 .overviewCopy{position:absolute;left:52.57%;bottom:36.5%;width:188px;font-size:17px;line-height:19px;letter-spacing:-.025em}
-.overviewLink{position:absolute;left:75%;right:0;top:65.56%;height:13.33%;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border:0;background:#7bc77e;color:#0f0f0f!important;text-align:left;pointer-events:auto}
-.overviewLink:hover{background:#91d193}
+.overviewLink{position:absolute;left:75%;right:0;top:65.56%;bottom:calc(100% - var(--overview-bottom));display:flex;align-items:center;justify-content:space-between;padding:0 24px;border:0;background:var(--accent, #3A783F);color:#0f0f0f!important;text-align:left;pointer-events:auto}
+.overviewLink:hover{background:var(--accent, #3A783F)}
 .overviewLink span{font-size:22px}
 
 .photographs{
@@ -33,14 +18,12 @@
   overflow:hidden;background:#0f0f0f;
   clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
 }
-.photographs img{position:absolute;inset:0;object-position:center 52%}
-.photographs img:first-child{object-position:center calc(50% - 18% * var(--expand))}
-.photographs img:last-child{scale:calc(1.1 - .1 * var(--cut))}
+.projectPhoto{position:absolute;inset:0;overflow:hidden}
+.projectPhoto img{object-position:center 52%}
+.projectPhoto:first-child img{object-position:center calc(50% - 18% * var(--expand))}
+.projectPhoto:last-child img{scale:calc(1.1 - .1 * var(--cut))}
 .photographs::after{content:'';position:absolute;inset:0;background:#000;opacity:calc(.24 * var(--expand));pointer-events:none}
 .spread,.caption{position:absolute;inset:0;pointer-events:none}
-.projectGrid{--grid-x1:25%;--grid-x2:50%;--grid-x3:71.6%;--grid-x4:100%;--grid-y1:25.11%;--grid-y2:50%;--grid-y3:74.78%;z-index:1}
-.spread[data-project="2"] .projectGrid{--grid-x1:21.8%}
-.spread[data-project="3"] .projectGrid{--grid-x1:26.46%;--grid-x2:56.1%;--grid-x3:81%;--grid-x4:90.55%;--grid-y1:21.11%;--grid-y3:79%}
 .projectPaper{
   --paper-top:calc(24.89% + .22% * var(--paper-shift));
   --paper-bottom:calc(50% - .33% * var(--paper-shift));
@@ -49,8 +32,8 @@
   bottom:calc((var(--paper-bottom) + .33% * var(--paper-expand)) * (1 - var(--paper-cover)));
   background:#e9e9e9;
   clip-path:polygon(
-    calc(20.25% * var(--cut) * (1 - var(--paper-cover))) calc(100% * (1 - var(--paper-entry))),
-    100% calc(100% * (1 - var(--paper-entry))),
+    calc(20.25% * var(--cut) * (1 - var(--paper-cover))) calc(100% * (1 - var(--paper-present))),
+    100% calc(100% * (1 - var(--paper-present))),
     100% 100%,78.3% 100%,78.3% calc(100% - 50.22% * var(--paper-expand) * (1 - var(--paper-cover))),
     56.8% calc(100% - 50.22% * var(--paper-expand) * (1 - var(--paper-cover))),56.8% 100%,0 100%
   );
@@ -71,20 +54,19 @@
 .spread[data-project="3"] .projectCount{left:calc(57.8% + 8% * var(--cut));top:17.7%;color:#0f0f0f}
 
 @media(max-width:1024px){
-  .overviewGrid{--grid-x1:7%;--grid-x2:50%;--grid-x3:93%;--grid-x4:100%;--grid-y1:25%;--grid-y2:51%;--grid-y3:79%}
   .overviewLabel{left:7%;bottom:77%}
   .overview .overviewPhoto,.overview .overviewBedroom{top:25%;height:26%;width:43%}
   .overview .overviewPhoto{left:7%}
   .overview .overviewBedroom{left:50%}
   .overview h2{left:7%;top:54%;width:39%;font-size:clamp(17px,4.7vw,29px);line-height:1.08}
   .overviewCopy{left:50%;top:54%;bottom:auto;width:43%;font-size:clamp(12px,3.4vw,16px);line-height:1.15}
-  .overviewLink{left:50%;right:7%;top:72%;height:7%;padding:0 10px;font-size:clamp(11px,3vw,16px)}
+  .overviewLink{left:50%;right:7%;top:72%;padding:0 10px;font-size:clamp(11px,3vw,16px)}
   .photographs{inset:calc(25% * (1 - var(--expand))) calc(7% * (1 - var(--expand))) calc(49% * (1 - var(--expand))) calc(50% * (1 - var(--expand)))}
   .projectPaper{
     left:calc(20% * (1 - var(--paper-cover)));top:calc(27% * (1 - var(--paper-expand)));bottom:calc((43% + 6% * var(--paper-expand)) * (1 - var(--paper-cover)));
     clip-path:polygon(
-      calc(15% * var(--cut) * (1 - var(--paper-cover))) calc(100% * (1 - var(--paper-entry))),
-      100% calc(100% * (1 - var(--paper-entry))),
+      calc(15% * var(--cut) * (1 - var(--paper-cover))) calc(100% * (1 - var(--paper-present))),
+      100% calc(100% * (1 - var(--paper-present))),
       100% 100%,82% 100%,82% calc(100% - 40% * var(--paper-expand) * (1 - var(--paper-cover))),
       73% calc(100% - 40% * var(--paper-expand) * (1 - var(--paper-cover))),73% 100%,0 100%
     );
@@ -104,43 +86,32 @@
     --project-left:7%;--project-middle:50%;--project-right:93%;
     --card-left:25%;--card-divider:54%;--card-top:27%;--card-bottom:61%;
     --card-pad:clamp(9px,2.7vw,17px);
-    --overview-top:21%;--overview-split:39%;--overview-bottom:57%;
-    --overview-gap:clamp(8px,2.5vw,14px);
-    --overview-row-shift:clamp(4px,1.5vw,8px);
-    --overview-image-left:calc(var(--project-left) + 7%);
-    --overview-image-right:calc(var(--project-right) - 7%);
-    --overview-image-top:calc(var(--overview-top) + clamp(14px,6vw,30px));
-    --overview-image-bottom:calc(var(--overview-bottom) - clamp(14px,6vw,30px));
-    --overview-second-top:calc(var(--overview-split) + var(--overview-gap) / 2);
+    --overview-top:21%;--overview-text-top:39%;
+    --overview-bedroom-top:61%;--overview-image-bottom:79%;
   }
-  .overviewGrid{
-    --grid-x1:var(--project-left);--grid-x2:var(--project-right);--grid-x3:100%;--grid-x4:100%;
-    --grid-y1:var(--overview-top);--grid-y2:var(--overview-split);--grid-y3:var(--overview-bottom);
-  }
-  .overviewLabel{left:var(--project-left);bottom:calc(100% - var(--overview-top) + 10px)}
+  .overviewLabel{left:calc(var(--project-left) + 10px);bottom:calc(100% - var(--overview-top) + 10px)}
   .overview .overviewPhoto,.overview .overviewBedroom{
-    left:var(--overview-image-left);width:calc(var(--overview-image-right) - var(--overview-image-left));
+    left:var(--project-left);width:calc(var(--project-right) - var(--project-left));
   }
-  .overview .overviewPhoto{top:calc(var(--overview-image-top) - var(--overview-row-shift));height:calc(var(--overview-split) - var(--overview-image-top) - var(--overview-gap) / 2)}
-  .overview .overviewBedroom{top:calc(var(--overview-second-top) + var(--overview-row-shift));height:calc(var(--overview-image-bottom) - var(--overview-second-top))}
-  .overview h2,.overviewCopy{
-    left:var(--project-left);width:calc(var(--project-right) - var(--project-left));bottom:auto;
+  .overview .overviewPhoto{top:var(--overview-top);height:calc(var(--overview-text-top) - var(--overview-top))}
+  .overview .overviewBedroom{top:var(--overview-bedroom-top);height:calc(var(--overview-image-bottom) - var(--overview-bedroom-top))}
+  .overviewText{
+    position:absolute;inset:var(--overview-text-top) calc(100% - var(--project-right)) calc(100% - var(--overview-bedroom-top)) var(--project-left);
+    display:grid;align-content:center;justify-items:center;gap:5px;
+    padding:8px 12px;text-align:center;
   }
-  .overview h2{top:61%;font-size:clamp(18px,4.7vw,26px)}
-  .overview h2 br{display:none}
-  .overviewCopy{top:69%;font-size:clamp(12px,3.4vw,16px)}
-  .overviewLink{left:var(--project-left);right:calc(100% - var(--project-right));top:81%;height:7%}
+  .overview .overviewText h2,.overview .overviewText .overviewCopy{position:static;width:auto;color:var(--ink)}
+  .overviewText h2{font-size:clamp(18px,4.7vw,26px)}
+  .overviewText h2 br{display:none}
+  .overviewText .overviewCopy{max-width:38ch;font-size:clamp(12px,3.4vw,16px)}
+  .overviewLink{left:var(--project-left);right:calc(100% - var(--project-right));top:81%}
   .photographs{
-    inset:calc((var(--overview-second-top) + var(--overview-row-shift)) * (1 - var(--expand)))
-      calc((100% - var(--overview-image-right)) * (1 - var(--expand)))
-      calc((100% - var(--overview-image-bottom) - var(--overview-row-shift)) * (1 - var(--expand)))
-      calc(var(--overview-image-left) * (1 - var(--expand)));
+    inset:calc(var(--overview-bedroom-top) * (1 - var(--expand)))
+      calc((100% - var(--project-right)) * (1 - var(--expand)))
+      calc((100% - var(--overview-image-bottom)) * (1 - var(--expand)))
+      calc(var(--project-left) * (1 - var(--expand)));
   }
 
-  .spread[data-project] .projectGrid{
-    --grid-x1:var(--project-left);--grid-x2:var(--card-left);--grid-x3:var(--card-divider);--grid-x4:var(--project-right);
-    --grid-y1:var(--card-top);--grid-y2:var(--card-bottom);--grid-y3:79%;
-  }
   .projectPaper{
     left:calc(var(--card-left) * (1 - var(--paper-cover)));
     right:calc((100% - var(--project-right)) * (1 - var(--paper-expand)) * (1 - var(--paper-cover)));
@@ -169,19 +140,15 @@
 
 @media (601px <= width <= 1024px) {
   .showcase{
-    --tablet-card-left:22%;--tablet-card-split:56%;--tablet-card-right:94%;
-    --tablet-card-top:27%;--tablet-card-bottom:58%;--tablet-card-pad:clamp(14px,2.5vw,26px);
-  }
-  .spread[data-project] .projectGrid{
-    --grid-x1:var(--tablet-card-left);--grid-x2:var(--tablet-card-split);
-    --grid-x3:75%;--grid-x4:var(--tablet-card-right);
-    --grid-y1:var(--tablet-card-top);--grid-y2:var(--tablet-card-bottom);--grid-y3:79%;
+    --tablet-card-left:50%;--tablet-card-split:71.6%;--tablet-card-right:100%;
+    --tablet-card-top:24.89%;--tablet-card-bottom:50%;--tablet-card-pad:clamp(14px,2.5vw,26px);
   }
   .projectPaper{
-    left:calc(var(--tablet-card-left) * (1 - var(--paper-cover)));
-    right:calc((100% - var(--tablet-card-right)) * (1 - var(--paper-expand)) * (1 - var(--paper-cover)));
-    top:calc(var(--tablet-card-top) * (1 - var(--paper-expand)));
-    bottom:calc((100% - var(--tablet-card-bottom) + 7% * var(--paper-expand)) * (1 - var(--paper-cover)));
+    left:calc((22% + 28% * var(--shared-card)) * (1 - var(--paper-cover)));
+    --paper-right:calc(6vw * (1 - var(--shared-card)) * (1 - var(--paper-expand)) * (1 - var(--paper-cover)));
+    right:var(--paper-right);
+    top:calc((27% - 2.11% * var(--shared-card)) * (1 - var(--paper-expand)));
+    bottom:calc((42% + 8% * var(--shared-card) + 7% * var(--paper-expand)) * (1 - var(--paper-cover)));
   }
   .spread:is([data-project="1"],[data-project="2"]) :is(.projectCount,.projectLabel,.projectHeading){
     left:calc(var(--tablet-card-left) + var(--tablet-card-pad));
@@ -203,6 +170,96 @@
   }
   .spread[data-project="0"] .projectCount{top:auto;bottom:calc(55% + 12px)}
   .spread[data-project="0"] :is(.projectHeading,.projectDescription){top:45%;bottom:auto}
-  .spread[data-project="0"] .projectDescription{left:calc(var(--tablet-card-split) + var(--tablet-card-pad));width:32%}
-  .spread[data-project="3"] .projectHeading{left:calc(var(--tablet-card-left) + var(--tablet-card-pad))}
+  .spread[data-project="0"] .projectDescription{left:calc(56% + var(--tablet-card-pad));width:32%}
+  .spread[data-project="3"] .projectHeading{left:calc(22% + var(--tablet-card-pad))}
+}
+
+.overview{
+  --sweep-start:calc(245px - var(--edge-y));
+  clip-path:inset(0 0 calc(100% - var(--sweep-start) - (var(--overview-bottom) - var(--sweep-start)) * var(--overview-rise)) 0);
+}
+.projectPaper{
+  translate:calc((100% + var(--paper-right, 0px)) * (1 - var(--paper-entry))) 0;
+  --paper-present:1;
+}
+@media(min-width:1025px){
+  .spread[data-project="1"] .projectCount{left:calc(50% + 24px);top:auto;bottom:calc(75.11% + 18px)}
+  .spread[data-project="1"] .projectLabel{left:calc(50% + 24px);top:calc(24.89% + 18px)}
+  .spread[data-project="1"] .projectDescription{left:calc(50% + 24px);bottom:calc(50% + 23px);width:min(248px,18%)}
+  .spread[data-project="1"] .projectHeading{
+    left:calc(71.6% + 21px);right:24px;bottom:calc(50% + 20px);
+    display:flex;align-items:center;gap:22px;font-size:min(50px,3.5cqw);white-space:nowrap;
+  }
+  .spread[data-project="1"] .projectHeading span{width:.68em;aspect-ratio:1}
+  .showcase{container-type:inline-size}
+}
+@media(max-width:1024px){
+  .overview{--sweep-start:25%}
+}
+
+.spread[data-project="1"] .caption{clip-path:inset(0 0 0 calc(100% - (100% - var(--caption-edge)) * var(--paper-entry)))}
+.showcase{--caption-edge:50%}
+
+@media(max-width:600px){.showcase{--caption-edge:25%}}
+
+@media (601px <= width <= 1024px) {
+  .spread:is([data-project="1"],[data-project="2"]) .projectDescription{
+    left:calc(var(--tablet-card-left) + var(--tablet-card-pad));
+    width:calc(var(--tablet-card-split) - var(--tablet-card-left) - 2 * var(--tablet-card-pad));
+  }
+  .spread:is([data-project="1"],[data-project="2"]) .projectHeading{
+    left:calc(var(--tablet-card-split) + var(--tablet-card-pad));
+    width:auto;right:calc(100% - var(--tablet-card-right) + var(--tablet-card-pad));
+  }
+  .spread:is([data-project="1"],[data-project="2"]) :is(.projectHeading,.projectDescription){
+    top:auto;bottom:calc(100% - var(--tablet-card-bottom) + var(--tablet-card-pad));
+  }
+}
+.projectHeading span{width:.68em;vertical-align:-.04em}
+@media(min-width:1025px){
+  .projectPhoto:nth-child(2) img{scale:1.23;transform-origin:left 42%}
+}
+
+@media(max-width:600px){
+  .showcase{
+    --phone-card-top:14.1%;--phone-card-bottom:44.8%;--phone-card-left:50%;
+    --phone-card-pad:clamp(10px,4.1vw,18px);
+  }
+  .projectPhoto:nth-child(2) img{object-position:53% center}
+  .showcase:has(.spread:is([data-project="1"],[data-project="2"]):not([aria-hidden=true])) .photographs::after{
+    background:linear-gradient(#0003 68%,#0006 90%,#000a);
+  }
+  .showcase .projectPaper{
+    left:calc((var(--card-left) + (var(--phone-card-left) - var(--card-left)) * var(--shared-card)) * (1 - var(--paper-cover)));
+    --paper-right:calc(7vw * (1 - var(--shared-card)) * (1 - var(--paper-expand)) * (1 - var(--paper-cover)));
+    right:var(--paper-right);
+    top:calc((var(--card-top) + (var(--phone-card-top) - var(--card-top)) * var(--shared-card)) * (1 - var(--paper-expand)));
+    bottom:calc((100% - var(--card-bottom) + (var(--card-bottom) - var(--phone-card-bottom)) * var(--shared-card) + 10% * var(--paper-expand)) * (1 - var(--paper-cover)));
+  }
+  .showcase .spread:is([data-project="1"],[data-project="2"]) .caption{
+    inset:var(--phone-card-top) 0 calc(100% - var(--phone-card-bottom)) var(--phone-card-left);
+    display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(4px,.9svh,8px);
+    padding:clamp(8px,2svh,17px) var(--phone-card-pad);
+    color:#0f0f0f;clip-path:none;
+  }
+  .showcase .spread:is([data-project="1"],[data-project="2"]) .projectCount{
+    inset:clamp(8px,2svh,17px) auto auto calc(-50% - 3.1 * var(--phone-card-pad));
+    color:white;
+  }
+  .showcase .spread:is([data-project="1"],[data-project="2"]) :is(.projectLabel,.projectHeading,.projectDescription){
+    position:static;width:auto;margin:0;
+  }
+  .showcase .spread:is([data-project="1"],[data-project="2"]) .projectLabel{font-size:clamp(9px,3vw,12px);line-height:1.15}
+  .showcase .spread:is([data-project="1"],[data-project="2"]) .projectHeading{
+    position:relative;inset:auto;padding-right:.64em;
+    font-size:clamp(19px,min(10.77vw,5svh),42px);line-height:1.12;overflow-wrap:break-word;
+  }
+  .showcase .spread:is([data-project="1"],[data-project="2"]) .projectHeading span{
+    position:absolute;right:0;top:50%;translate:0 -50%;width:.65em;
+  }
+  .showcase .spread[data-project="1"] .projectHeading{padding-right:0}
+  .showcase .spread[data-project="2"] .projectHeading{font-size:clamp(19px,min(8.6vw,4.2svh),34px)}
+  .showcase .spread:is([data-project="1"],[data-project="2"]) .projectDescription{
+    margin-top:auto;font-size:clamp(10px,min(4.2vw,2.02svh),17px);line-height:1.13;
+  }
 }

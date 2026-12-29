@@ -15,7 +15,7 @@ export function useScrollStory(compactPeople = false, keyboardStops?: readonly n
   const metrics = useRef({ top: 0, height: 0 });
   const pendingChapter = useRef<{ position: number; until: number } | null>(null);
   const [scroll, setScroll] = useState(0);
-  const [viewport, setViewport] = useState({ left: 0, right: 1440 });
+  const [viewport, setViewport] = useState({ left: 0, right: 1440, top: 0 });
 
   useEffect(() => {
     const element = story.current;
@@ -62,7 +62,8 @@ export function useScrollStory(compactPeople = false, keyboardStops?: readonly n
       const top = element.getBoundingClientRect().top + window.scrollY;
       const nextScale = Math.min(width / 1440, height / 900);
       const viewportLeft = (1440 - width / nextScale) / 2;
-      setViewport(previous => previous.left === viewportLeft ? previous : { left: viewportLeft, right: 1440 - viewportLeft });
+      const viewportTop = (900 - height / nextScale) / 2;
+      setViewport(previous => previous.left === viewportLeft && previous.top === viewportTop ? previous : { left: viewportLeft, right: 1440 - viewportLeft, top: viewportTop });
       metrics.current = { top, height };
       if (scale !== nextScale) {
         scale = nextScale;

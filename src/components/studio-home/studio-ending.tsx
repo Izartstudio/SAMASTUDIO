@@ -5,7 +5,7 @@ import { moveWithinControls } from '@/lib/keyboard-navigation';
 import Link from 'next/link';
 import { memo, type CSSProperties } from 'react';
 import { phase, type Destination } from './scroll-story';
-import { footerScene, footerTiming } from './footer-scene';
+import { footerScene, footerTiming, landingFooterMotion } from './footer-scene';
 import s from './studio-ending.module.css';
 
 const links = [
@@ -18,13 +18,19 @@ function StudioEnding({ scroll, goTo }: { scroll: number; goTo?: (destination: D
   const greenRise = phase(scroll, 1800, 220);
   const detail = phase(scroll, 1925, 105);
   const { progress } = footerScene(scroll);
-  const greenTravel = phase(scroll, footerTiming.start + 24, footerTiming.complete - footerTiming.start - 24);
+  const ending = landingFooterMotion(scroll);
   const wordmarkTravel = phase(scroll, footerTiming.start + 12, footerTiming.complete - footerTiming.start - 12);
-  return <div className={`${s.ending} ${goTo ? '' : s.embeddedEnding}`} hidden={greenRise === 0} data-footer={progress >= .5} style={{
+  return <div className={`${s.ending} ${goTo ? s.landingEnding : s.embeddedEnding}`} hidden={greenRise === 0} data-footer={progress >= .5} style={{
     '--detail': detail,
     '--green-rise': greenRise,
     '--footer': progress,
-    '--green-travel': greenTravel,
+    '--green-travel': ending.rise,
+    '--desktop-edge': `${ending.desktopEdge}%`,
+    '--mobile-edge': `${ending.mobileEdge}%`,
+    '--mobile-rule': `${ending.mobileRule}%`,
+    '--mobile-prefooter-top': `${ending.mobilePrefooterTop}%`,
+    '--mobile-contact-split': `${ending.mobileContactSplit}%`,
+    '--desktop-rule': `${ending.desktopRule}%`,
     '--wordmark-travel': wordmarkTravel,
   } as CSSProperties}>
     <div className={s.drawing} aria-hidden="true"><div className={s.diagonal} /></div>
@@ -41,8 +47,10 @@ function StudioEnding({ scroll, goTo }: { scroll: number; goTo?: (destination: D
       <p className={s.note}>considered design for architecture &amp; interiors, from first sketch to final fix on site.</p>
       <nav className={s.links} aria-label="Footer navigation" onKeyDown={moveWithinControls}>
         {links.map(([label, destination]) => <a key={destination} href={`${goTo ? '' : '/'}#${destination}`} onClick={goTo ? event => { event.preventDefault(); goTo(destination); } : undefined}>{label}<span className="sama-arrow" aria-hidden="true" /></a>)}
-        <Link href="/media-and-publications">media &amp; publications<span className="sama-arrow" aria-hidden="true" /></Link>
-        <Link href="/blogs">blogs<span className="sama-arrow" aria-hidden="true" /></Link>
+        {!goTo && <>
+          <Link href="/media-and-publications">media &amp; publications<span className="sama-arrow" aria-hidden="true" /></Link>
+          <Link href="/blogs">blogs<span className="sama-arrow" aria-hidden="true" /></Link>
+        </>}
       </nav>
       <address className={s.address}>
         <a href="mailto:hello@sa-ma.in"><span aria-hidden="true">@</span>hello@sa-ma.in</a>

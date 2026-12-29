@@ -1,6 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
 import { moveWithinControls } from '@/lib/keyboard-navigation';
-import Link from 'next/link';
 import { memo } from 'react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { Destination } from './scroll-story';
@@ -64,10 +63,6 @@ function StudioNavigation({ scroll, goTo, light = false, numbered = false, facad
         const current = target === targets[active];
         return <button key={target} onClick={() => navigate(target)} className={current ? s.active : undefined} aria-current={current ? 'step' : undefined}>{numbered && <b>0{i + 1}</b>}<span>{sections[target]}</span></button>;
       })}
-      {facade && <>
-        <Link className={s.indexLink} href="/media-and-publications">media &amp; publications</Link>
-        <Link className={s.indexLink} href="/blogs">blogs</Link>
-      </>}
     </nav>
   </>;
 }

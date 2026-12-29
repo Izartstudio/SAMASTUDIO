@@ -95,3 +95,7 @@
     font-size:calc(12 * var(--header-unit));
   }
 }
+
+@media(min-width:1025px) and (hover:hover){
+  [data-quiet-menu=true] .triggerHeader:not(:hover) .trigger:not(:focus-visible){opacity:0}
+}

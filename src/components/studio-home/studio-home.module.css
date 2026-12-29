@@ -362,7 +362,14 @@
 .contactMobilePath{display:none}
 @media(max-width:760px){.contactDesktopPath{display:none}.contactMobilePath{display:block}.contactAligned .contactAction{left:calc(33.3333% + 8px);max-width:calc(33.3333% - 16px)}.contactAligned .contactDetails a{display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere}}
 
-.facadeStory{--bg:#0f0f0f}
+.facadeStory{--bg:#0f0f0f;--accent:#3A783F}
+.board[data-facade=true]{--overview-bottom:var(--overview-bottom-desktop)}
+@media(max-width:1024px){
+  .board[data-facade=true]{--overview-bottom:var(--overview-bottom-tablet)}
+}
+@media(max-width:600px){
+  .board[data-facade=true]{--overview-bottom:var(--overview-bottom-mobile)}
+}
 .facadeIntro{
   --stage-left:calc((1440px - 100vw / var(--board-scale,1)) / 2);
   --stage-top:calc((900px - 100svh / var(--board-scale,1)) / 2);
@@ -383,22 +390,31 @@
 .facadePhoto img{display:block;width:100%;height:100%;object-fit:cover;transform-origin:57% 27%;scale:calc(1 + .24 * var(--frame))}
 .facadeGrid{position:absolute;inset:0;z-index:4}
 .facadeGrid svg{display:block;width:100%;height:100%;overflow:visible}
+.facadeGrid .compactGuide{display:none}
 .facadeHeadline{
   position:absolute;z-index:5;left:calc(741px + 15px * var(--frame));top:calc(378px - 203px * var(--frame));
   font:500 calc(49px - 16px * var(--frame))/1.12 var(--sama-font);letter-spacing:-.016em
 }
-.facadeDoor{position:absolute;z-index:2;left:737px;top:var(--row-middle);width:220px;bottom:calc(var(--photo-bottom) - 1px);background:var(--bg)}
+.facadeDoor{
+  position:absolute;z-index:2;left:737px;top:var(--row-middle);width:220px;
+  bottom:calc(var(--photo-bottom) - 1px);overflow:hidden;
+}
+.facadeDoor p{
+  height:100%;padding:21px 16px 21px 23px;background:var(--bg);
+  font-size:17px;line-height:19px;letter-spacing:-.025em;
+  translate:0 calc((1 - var(--door-rise) + var(--door-exit)) * 100%);
+}
 .facadeCopy{
   position:absolute;z-index:6;left:calc(30px * (1 - var(--copy-travel)) + var(--copy-left) * var(--copy-travel));
   top:calc(476px * (1 - var(--copy-travel)) + (var(--row-middle) + 21px) * var(--copy-travel));
   width:185px;font-size:17px;line-height:19px;letter-spacing:-.025em
 }
 .facadeCoordinates{position:absolute;right:calc(100% - var(--photo-left) + 16px);top:calc(var(--frame-top) + 13px);white-space:nowrap}
-.facadeAngle{font:500 8px var(--sama-font);fill:#7bc77e;stroke:none}
+.facadeAngle{font:500 8px var(--sama-font);fill:var(--accent, #3A783F);stroke:none}
 .facadeScale{left:calc(var(--photo-right) + 21px);top:calc(var(--frame-bottom) - 182px)}
-.facadeScale i{border-color:#848384;background:linear-gradient(to bottom,#7bc77e 0 30px,transparent 30px 59px,#7bc77e 59px 110px,transparent 110px)}
+.facadeScale i{border-color:#848384;background:linear-gradient(to bottom,var(--accent, #3A783F) 0 30px,transparent 30px 59px,var(--accent, #3A783F) 59px 110px,transparent 110px)}
 .facadeCue{position:absolute;z-index:5;left:375px;top:641px;color:#ffffff80;font-size:19px}
-.facadeStory .philosophyLabel{left:385px;top:213px;color:#7bc77e;font:400 12px/16px var(--sama-font)}
+.facadeStory .philosophyLabel{left:385px;top:213px;color:var(--accent, #3A783F);font:400 12px/16px var(--sama-font)}
 .facadeStory .statement{left:385px;top:263px;font-family:var(--sama-font);font-size:33px;letter-spacing:-.016em}
 .facadeHeader:not(.menuOpen){background:none;box-shadow:none;backdrop-filter:none}
 .facadeHeader{width:193px}
@@ -408,6 +424,8 @@
 .facadeHeader .menuToggle i+i{left:51px}
 .facadeHeader .menuToggle[data-quiet=true]:not(:hover,:focus-visible){opacity:0}
 .facadeIndex{padding:0 24px;height:62px}
+.facadeStory .facadeIndex{left:calc((1440px - 100vw / var(--board-scale,1)) / 2);width:calc(100vw / var(--board-scale,1));bottom:calc((900px - 100svh / var(--board-scale,1)) / 2)}
+.facadeStory .facadeHeader{left:calc(12px + (1440px - 100vw / var(--board-scale,1)) / 2);top:calc(12px + (900px - 100svh / var(--board-scale,1)) / 2)}
 .facadeIndex button,.facadeIndex .active,.facadeIndex .indexLink{font:400 12px/16px var(--sama-font);letter-spacing:0;color:var(--ink);opacity:1}
 .facadeIndex .activeDot{display:none}
 @media(max-width:1024px){
@@ -416,29 +434,21 @@
     width:100%;height:100%;left:0;top:0;transform:none
   }
   .board[data-facade=true] .facadeHeader{left:12px;top:12px}
-  .board[data-facade=true] .facadeIndex{left:0;bottom:0;width:100%}
+  .facadeStory .board[data-facade=true] .facadeIndex{left:0;bottom:0;width:100%}
   .board[data-facade=true]::before{display:none}
   .facadeIntro{
     --stage-left:0px;--stage-top:0px;--photo-left:7%;--photo-right:93%;
     --frame-top:27%!important;--frame-bottom:77%!important;--copy-left:51%;
   }
   .facadeGrid svg{display:none}
-  .facadeGrid{
-    background:
-      linear-gradient(90deg,#fff2 1px,transparent 1px) 7% 0/1px 100% no-repeat,
-      linear-gradient(90deg,#fff2 1px,transparent 1px) 48% 0/1px 100% no-repeat,
-      linear-gradient(90deg,#fff2 1px,transparent 1px) 86% 0/1px 100% no-repeat,
-      linear-gradient(90deg,#fff2 1px,transparent 1px) 93% 0/1px 100% no-repeat,
-      linear-gradient(#fff2 1px,transparent 1px) 0 var(--frame-top)/100% 1px no-repeat,
-      linear-gradient(#fff2 1px,transparent 1px) 0 var(--row-middle)/100% 1px no-repeat,
-      linear-gradient(#fff2 1px,transparent 1px) 0 var(--frame-bottom)/100% 1px no-repeat
-  }
+  .facadeGrid .compactGuide{display:block}
   .facadeScale,.facadeAngle{display:none}
   .facadeHeadline{
     left:7%;right:7%;top:calc(36% - 17% * var(--frame));
     font-size:calc(clamp(28px,8vw,48px) * (1 - .26 * var(--frame)))
   }
   .facadeDoor{left:48%;width:38%}
+  .facadeDoor p{padding:clamp(9px,2.7vw,18px);font-size:clamp(12px,3.3vw,17px);line-height:1.15}
   .facadeCopy{left:calc(7% + 44% * var(--copy-travel));top:calc(52% + 20px * var(--copy-travel));width:calc(56% - 24% * var(--copy-travel));font-size:clamp(12px,3.3vw,17px);line-height:1.15}
   .facadeLineBreak{display:none}
   .facadeCoordinates{left:7%;right:auto;top:calc(var(--frame-top) - 16px);color:#b0b0b0}
@@ -457,12 +467,6 @@
 .board:has([data-footer=true]) .facadeIndex{visibility:hidden}
 
 .facadeIndex .indexLink{text-transform:uppercase;text-decoration:none;white-space:nowrap}
-@media(max-width:480px){
-  .facadeIndex{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px 0;align-content:center;text-align:center}
-  .facadeIndex :is(button,.indexLink){grid-column:span 3;justify-self:center}
-  .facadeIndex :is(button,.indexLink):nth-of-type(n+5),.facadeIndex .indexLink{grid-column:span 4}
-}
-
 @media(prefers-reduced-motion:no-preference){
   .facadeHeader .wordmark img{transition:filter 360ms ease}
   .facadeIndex :is(button,.indexLink){transition:color 360ms ease}
@@ -472,4 +476,37 @@
   .facadeStory .philosophyLabel,.facadeStory .statement{left:calc(7% + 18px)}
   .facadeStory .statement{width:calc(41% - 36px);font-size:clamp(23px,3.45vw,35px);line-height:1.13}
   .facadeCopy{max-width:32ch}
+}
+
+@media(max-width:600px){
+  .facadeStory{--mobile-index-height:max(92px,12.32svh)}
+  .facadeStory .facadeIndex{
+    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:44px;
+    align-content:end;gap:0;height:var(--mobile-index-height);
+    padding:0 24px 8px;background:linear-gradient(transparent,#0f0f0f70);
+  }
+  .facadeStory .facadeIndex button{
+    grid-column:span 2;justify-self:center;font-size:clamp(9px,3.08vw,12px);
+  }
+  .facadeStory .facadeIndex button:first-of-type{justify-self:start}
+  .facadeStory .facadeIndex button:nth-of-type(3){justify-self:end}
+  .facadeStory .facadeIndex button:nth-of-type(4){grid-column:2 / span 2}
+  .facadeStory .facadeIndex button:nth-of-type(5){grid-column:4 / span 2}
+  .facadeStory .board[data-facade=true] .facadeHeader{top:10px;left:2px}
+}
+.philosophyReveal{position:absolute;inset:0;clip-path:inset(var(--philosophy-rail) 0 0)}
+@media(max-width:1024px){
+  .philosophyReveal{clip-path:inset(var(--compact-philosophy-rail) 0 0)}
+  .facadeStory .philosophyLabel{top:calc(20% + 8px)}
+  .facadeStory .statement{top:calc(25% + 12px)}
+}
+
+@media(max-width:600px){
+  .facadePhilosophy .philosophyLabel,.facadePhilosophy .statement{
+    left:calc(7% + 12px);right:calc(7% + 12px);width:auto;
+  }
+  .facadePhilosophy .statement{
+    top:calc(25% + 18px);font-size:clamp(19px,7.25vw,36px);line-height:1.1;
+  }
+  .facadePhilosophy .statement>span{white-space:nowrap}
 }
