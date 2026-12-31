@@ -26,7 +26,7 @@ const keyboardStops = [
   destinations.people, destinations.contact, footerTiming.complete,
 ] as const;
 
-export default function StudioHome() {
+export default function StudioHome({ projectLinks = {} }: { projectLinks?: Record<string, string> }) {
   const { story, scroll, goTo, viewport } = useScrollStory(true, keyboardStops);
   return <main ref={story} className={`${s.story} ${s.facadeStory}`} style={{ height: '2190svh' }} id="introduction">
     <a href="#philosophy" className={s.skip} onClick={event => { event.preventDefault(); goTo('philosophy'); }}>Skip to philosophy</a>
@@ -38,7 +38,7 @@ export default function StudioHome() {
       } as CSSProperties} data-quiet-menu={scroll >= editorialFoundersHandoff.photoClear}>
         <FacadeIntroduction scroll={within(scroll, 0, 270)} viewport={viewport} />
         <Philosophy scroll={within(scroll, 150, 300)} facade viewportTop={viewport.top} />
-        <ProjectShowcase scroll={within(scroll, 235, expertiseHandoff)} goTo={goTo} />
+        <ProjectShowcase scroll={within(scroll, 235, expertiseHandoff)} goTo={goTo} projectLinks={projectLinks} />
         <Expertise scroll={within(scroll, 0, editorialFoundersHandoff.photoClear)} />
         <Founders scroll={within(scroll, 1480, 1885)} />
         <LandingGrid scroll={scroll} viewport={viewport} />

@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { moveWithinControls } from '@/lib/keyboard-navigation';
 import Link from 'next/link';
+import { useSiteSettings } from '@/sanity/settings-provider';
 import { useRouter } from 'next/navigation';
 import { memo, useEffect, useRef, useState } from 'react';
 import type { Destination } from './scroll-story';
@@ -18,6 +19,7 @@ const links = [
 
 function StudioMenu({ goTo }: { goTo?: (destination: Destination) => void }) {
   const router = useRouter();
+  const { email } = useSiteSettings();
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -70,9 +72,10 @@ function StudioMenu({ goTo }: { goTo?: (destination: Destination) => void }) {
     closeTimer.current = setTimeout(finish, 440);
   };
 
-  const sectionHref = (destination: Destination) => goTo ? `#${destination}` : `/#${destination}`;
+  const sectionHref = (destination: Destination) => destination === 'projects' ? '/projects' : goTo ? `#${destination}` : `/#${destination}`;
   const navigate = (destination: Destination) => close(() => {
-    if (goTo) goTo(destination);
+    if (destination === 'projects') router.push('/projects');
+    else if (goTo) goTo(destination);
     else router.push(sectionHref(destination));
   });
 
@@ -94,7 +97,7 @@ function StudioMenu({ goTo }: { goTo?: (destination: Destination) => void }) {
         {links.map(([label, destination]) => <a key={destination} href={sectionHref(destination)} onClick={event => { event.preventDefault(); navigate(destination); }}>{label}<span className="sama-arrow" aria-hidden="true" /></a>)}
         <Link href="/media-and-publications" onNavigate={event => { event.preventDefault(); close(() => router.push('/media-and-publications')); }}>media &amp; publications<span className="sama-arrow" aria-hidden="true" /></Link>
         <Link href="/blogs" onNavigate={event => { event.preventDefault(); close(() => router.push('/blogs')); }}>blogs<span className="sama-arrow" aria-hidden="true" /></Link>
-        <a className={s.start} href="mailto:hello@sa-ma.in" onClick={() => close()}>start a project<span className="sama-arrow" aria-hidden="true" /></a>
+        <a className={s.start} href={`mailto:${email}`} onClick={() => close()}>start a project<span className="sama-arrow" aria-hidden="true" /></a>
       </nav>
       <nav className={s.index} aria-label="Section index" onKeyDown={moveWithinControls}>
         {facadeTargets.map(target => <a key={target} href={sectionHref(target)} onClick={event => { event.preventDefault(); navigate(target); }}>{sections[target]}</a>)}

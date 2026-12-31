@@ -5,10 +5,10 @@ import { calmPhase } from './founders-scene';
 import { depthTravel, projectDepth } from './project-depth';
 
 export const projectStudies = [
-  { name: 'earthy extent', image: '/studio/earthy-extent.jpg', alt: 'A living room behind timber screens, with ochre plaster and sheer curtains', description: 'a Delhi residence where surfaces work: ochre plaster, timber screens, and walnut joinery.' },
-  { name: 'twin homes', image: '/studio/twin-homes.jpg', alt: 'A prayer room between two walls of amber glass blocks', description: 'homes are small by design. every corner maximizes storage and light, creating a calm space.' },
-  { name: 'house of ruya', image: '/studio/house-of-ruya.jpg', alt: 'A white living room beneath a slatted timber ceiling', description: 'a 1,200 sq ft Delhi home in soft whites and warm timber, with a slatted ceiling that carries the light.' },
-  { name: 'kashi nivas', image: '/studio/kashi-nivas.jpg', alt: 'A stepped house with timber screens and planted terraces', description: 'a 10,000 sq ft home rising in Varanasi, layered with timber screens and terraces of green.' },
+  { slug: 'earthy-extent', name: 'earthy extent', image: '/studio/earthy-extent.jpg', alt: 'A living room behind timber screens, with ochre plaster and sheer curtains', description: 'a Delhi residence where surfaces work: ochre plaster, timber screens, and walnut joinery.' },
+  { slug: 'twin-homes', name: 'twin homes', image: '/studio/twin-homes.jpg', alt: 'A prayer room between two walls of amber glass blocks', description: 'homes are small by design. every corner maximizes storage and light, creating a calm space.' },
+  { slug: 'house-of-ruya', name: 'house of ruya', image: '/studio/house-of-ruya.jpg', alt: 'A white living room beneath a slatted timber ceiling', description: 'a 1,200 sq ft Delhi home in soft whites and warm timber, with a slatted ceiling that carries the light.' },
+  { slug: 'kashi-nivas', name: 'kashi nivas', image: '/studio/kashi-nivas.jpg', alt: 'A stepped house with timber screens and planted terraces', description: 'a 10,000 sq ft home rising in Varanasi, layered with timber screens and terraces of green.' },
 ] as const;
 
 const positions = [

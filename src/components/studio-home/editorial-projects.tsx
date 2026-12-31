@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { ProjectOpeningLink } from '@/components/project-story/project-opening';
 import { memo, type CSSProperties } from 'react';
 import { projectStudies } from './showcase-scene';
 import { expertiseHandoff } from './project-frame';
@@ -18,7 +19,7 @@ const changeovers = [490, 635, 780];
 const changeoverDurations = [65, 90, 65];
 const projectTravel = (scroll: number) => changeovers.reduce((value, start, index) => value + phase(scroll, start, changeoverDurations[index]), 0);
 
-function EditorialProjects({ scroll, goTo }: { scroll: number; goTo: (destination: Destination) => void }) {
+function EditorialProjects({ scroll, goTo, projectLinks }: { scroll: number; goTo: (destination: Destination) => void; projectLinks: Record<string, string> }) {
   const expansion = phase(scroll, 362, 58);
   const travel = projectTravel(scroll);
   const current = Math.round(travel);
@@ -64,11 +65,16 @@ function EditorialProjects({ scroll, goTo }: { scroll: number; goTo: (destinatio
         const distance = Math.abs(travel - index);
         const arrival = phase(expansion, .65, .35);
         const captionOpacity = (1 - phase(distance, 0, .42)) * arrival * (1 - captionExit);
+        const slug = projectLinks[project.slug];
         return <article key={project.name} className={layout.spread} data-project={index} aria-label={project.name} aria-hidden={captionOpacity === 0} inert={captionOpacity === 0}>
           <div className={layout.caption} style={{ opacity: captionOpacity, visibility: captionOpacity === 0 ? 'hidden' : undefined }}>
             <p className={layout.projectCount}>0{index + 1}/04</p>
             {index < 3 && <p className={layout.projectLabel}>Interiors</p>}
-            <h2 className={layout.projectHeading}>{project.name}{'\u00a0'}<span className="sama-arrow" aria-hidden="true" /></h2>
+            <h2 className={layout.projectHeading}>
+              {slug ? <ProjectOpeningLink className={layout.projectLink} href={`/projects/${slug}`} showcase>
+                {project.name}{'\u00a0'}<span className="sama-arrow" aria-hidden="true" />
+              </ProjectOpeningLink> : project.name}
+            </h2>
             <p className={layout.projectDescription}>{project.description}</p>
           </div>
         </article>;

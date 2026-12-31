@@ -1,0 +1,46 @@
+{
+  "twin-homes": {
+    "category": "interiors",
+    "introduction": "follow the light,\nroom by room.",
+    "transition": {
+      "before": {
+        "title": "study",
+        "label": "daylight",
+        "description": "windows on both sides of the desk. shelves take the back wall, so nothing stands in the light.",
+        "image": { "url": "/projects/twin-homes/study-clean.webp", "alt": "A study with windows on both sides and timber shelves behind the desk" }
+      },
+      "after": {
+        "title": "dining",
+        "label": "late sun",
+        "description": "sun crosses the table and reaches the glass-fronted cupboards behind it.",
+        "image": { "url": "/projects/twin-homes/dining-clean.webp", "alt": "Late afternoon sunlight crossing the dining table and timber cupboards" }
+      }
+    },
+    "sections": [
+      {
+        "_key": "warm-light",
+        "layout": "staggered",
+        "title": "as the light drops, the rooms get warmer.",
+        "image": { "url": "/projects/twin-homes/dining-detail.webp", "alt": "Sunlight on the dining room cupboards" },
+        "secondaryImage": { "url": "/projects/twin-homes/amber-glass.webp", "alt": "A wall of amber glass blocks" }
+      },
+      {
+        "_key": "prayer-room",
+        "layout": "full",
+        "title": "prayer room",
+        "label": "amber glass",
+        "description": "two walls of amber glass face each other across the shrine. their grid falls on the floor between them.",
+        "image": { "url": "/home/works/shrine.png", "alt": "The shrine between two walls of amber glass" }
+      },
+      {
+        "_key": "washrooms",
+        "layout": "pair",
+        "title": "two washrooms",
+        "label": "lamplight",
+        "description": "one in pale marble, lit by a pair of lamps. one in dark stone, with glass block behind the mirror.",
+        "image": { "url": "/projects/twin-homes/washroom-light.webp", "alt": "A pale marble washroom with two wall lights" },
+        "secondaryImage": { "url": "/projects/twin-homes/washroom-dark.webp", "alt": "A dark stone washroom vanity with glass blocks behind the mirror" }
+      }
+    ]
+  }
+}

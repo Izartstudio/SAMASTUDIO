@@ -1,0 +1,401 @@
+.story {
+  --paper: #e8e8e8;
+  --ink: #101010;
+  --story-black: #000;
+  --pad: clamp(16px, 2.083vw, 30px);
+  --room-inset: clamp(60px, 11.556svh, 104px);
+  color: var(--ink);
+  background: var(--paper);
+  isolation: isolate;
+}
+.menu {
+  position: absolute;
+  z-index: 8;
+  inset: 0 0 auto;
+  color: #fff;
+  mix-blend-mode: difference;
+}
+.close {
+  position: fixed;
+  display: grid;
+  place-items: center;
+  z-index: 9;
+  top: clamp(10px, 1.4vw, 20px);
+  right: clamp(10px, 1.4vw, 20px);
+  width: 42px;
+  height: 42px;
+  color: #fff;
+  filter: drop-shadow(0 0 3px #000b);
+}
+.close span { display: block; position: relative; width: 22px; height: 22px; }
+.close span::before, .close span::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.close span::after { transform: rotate(-45deg); }
+.close:focus-visible { outline: 2px solid currentColor; }
+.hero, .room, .introduction, .block { position: relative; }
+.story::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  opacity: .12;
+  --rule-fill: linear-gradient(#fff, #fff);
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), #fff calc(25% - 1px) 25%),
+    var(--rule-fill), var(--rule-fill), var(--rule-fill);
+  background-size: 100% 100%, 100% 1px, 100% 1px, 100% 1px;
+  --grid-rest: 0 0, 0 calc(25svh - 1px), 0 calc(50svh - 1px), 0 calc(75svh - 1px);
+  background-position: var(--grid-rest);
+  background-repeat: no-repeat;
+}
+.hero {
+  --hero-row: 25svh;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: var(--hero-row) minmax(var(--hero-row), auto) var(--hero-row) var(--hero-row);
+  min-height: 100svh;
+}
+.heroPhoto {
+  position: relative;
+  grid-column: 2 / -1;
+  grid-row: 1 / -1;
+  min-width: 0;
+  min-height: 0;
+  overflow: clip;
+}
+.heroPhoto img { position: absolute; inset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .heroPhoto:not([data-opening]) { animation: street-open 900ms cubic-bezier(.55,.05,.25,1) both; }
+}
+@keyframes street-open {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0); }
+}
+.heroPhoto img, .roomPhoto img, .block img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.heroIndex {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+  margin: 0;
+  padding: 0 var(--pad) clamp(12px, 2.35svh, 22px);
+  font-size: 12px;
+}
+.heroCopy { grid-column: 1; grid-row: 2 / 4; padding: clamp(12px, 2.2svh, 20px) var(--pad); overflow-wrap: anywhere; }
+.heroCopy p, .roomCopy p { margin: 0 0 .8em; max-width: 29ch; line-height: 1.2; white-space: pre-line; }
+.label { color: #31723a; font-size: 12px; text-transform: uppercase; }
+.hero h1 {
+  z-index: 1;
+  grid-column: 1 / 3;
+  grid-row: 4;
+  align-self: stretch;
+  margin: 0;
+  padding: 22px var(--pad);
+  background: var(--paper);
+  font-size: clamp(28px, min(9.25vw, 16svh, calc((50vw - 2 * var(--pad)) / var(--hero-title-units))), 136px);
+  font-weight: 500;
+  line-height: .94;
+  letter-spacing: -.075em;
+  overflow-wrap: anywhere;
+}
+.introduction { display: grid; grid-template-columns: 1fr 1fr; padding: clamp(50px, 11svh, 120px) var(--pad); gap: var(--pad); }
+.introduction dl { display: flex; flex-wrap: wrap; gap: 18px var(--pad); margin: 0; }
+.introduction dt { font-size: 11px; text-transform: uppercase; color: #576158; }
+.introduction dd { margin: 4px 0 0; }
+.introduction > p { grid-column: 2; margin: 0; max-width: 25ch; font-size: clamp(25px, 3.5vw, 50px); line-height: 1; letter-spacing: -.055em; white-space: pre-line; }
+.room {
+  display: grid;
+  grid-template: minmax(0, 1fr) / repeat(4, minmax(0, 1fr));
+  min-height: min(730px, 90svh);
+  padding-block: var(--room-inset);
+}
+.roomCopy { padding: clamp(15px, 2vw, 30px) var(--pad); }
+.roomCopy h2 { margin: 0 0 .48em; font-size: clamp(23px, 2vw, 32px); font-weight: 500; line-height: 1; letter-spacing: -.045em; }
+.room > .roomCopy { padding-top: clamp(16px, 2.45svh, 22px); }
+.room > .roomCopy h2 { margin-bottom: 13px; font-size: clamp(23px, 1.806vw, 26px); }
+.room .roomDetails { max-width: 244px; }
+.room .roomDetails .label { margin-bottom: 12px; }
+.roomPhoto { grid-column: 2 / -1; min-height: 0; overflow: hidden; }
+.before { background: var(--paper); color: var(--ink); }
+.after, .night {
+  background: var(--story-black);
+  color: var(--paper);
+}
+.after .label, .sections .label { color: #88ac83; }
+.sections { padding-bottom: min(12svh, 100px); }
+.block { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; padding-block: clamp(28px, 9svh, 96px); }
+.primaryPhoto, .secondaryPhoto { min-width: 0; overflow: hidden; }
+.block[data-layout="staggered"] .primaryPhoto { grid-column: 2; grid-row: 1; aspect-ratio: 4 / 5; }
+.block[data-layout="staggered"] .roomCopy { grid-column: 3; grid-row: 1; padding-top: 0; }
+.block[data-layout="staggered"] .secondaryPhoto { grid-column: 4; grid-row: 1; margin-top: 38%; aspect-ratio: 4 / 5; }
+.block[data-layout="pair"] .primaryPhoto { grid-column: 1 / 3; grid-row: 1; margin-left: 24%; aspect-ratio: 3 / 4; }
+.block[data-layout="pair"] .roomCopy { grid-column: 3 / 5; grid-row: 1; padding-top: 0; }
+.block[data-layout="pair"] .secondaryPhoto { grid-column: 3; grid-row: 1; margin-top: clamp(190px, 23vw, 360px); aspect-ratio: 3 / 4; }
+.block[data-layout="full"] { padding: 0; }
+.block[data-layout="full"] .primaryPhoto {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  height: 100svh;
+}
+.block[data-layout="full"] .roomCopy {
+  grid-column: 2 / 4;
+  grid-row: 1;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  min-height: 25svh;
+  padding: 0 0 clamp(22px, 3.6svh, 34px);
+  background: var(--story-black);
+}
+.block[data-layout="full"] .roomCopy h2 {
+  margin: 0;
+  padding-inline: var(--pad);
+  font-size: clamp(28px, 3.5vw, 54px);
+}
+.block[data-layout="full"] .roomDetails { padding: 20px var(--pad) 0; color: #c8c8c8; }
+.block[data-layout="full"] .roomDetails p:last-child { margin-bottom: 0; }
+@property --cut-angle {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+.wipeGuide { display: none; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 520px) {
+    .sequence { height: 245svh; view-timeline-name: --room-transition; }
+    .stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      display: grid;
+      container-type: inline-size;
+      animation: rise-diagonal auto ease-in-out both;
+      animation-timeline: --room-transition;
+      animation-range: contain 14% contain 86%;
+    }
+    .room { grid-area: 1 / 1; min-height: 0; }
+    .before {
+      animation: retire-study auto steps(1, jump-end) both;
+      animation-timeline: --room-transition;
+      animation-range: contain 14% contain 86%;
+    }
+    .after {
+      /* Intersect the ray from the bottom-left corner with the top or right edge. */
+      --cut-run: sin(var(--cut-angle));
+      --cut-rise: cos(var(--cut-angle));
+      --cut-x: min(100%, calc(100svh * var(--cut-rise) / max(var(--cut-run), .000001)));
+      --cut-y: max(0px, calc(100svh - 100cqw * var(--cut-run) / max(var(--cut-rise), .000001)));
+      clip-path: polygon(0 100%, var(--cut-x) var(--cut-y), 100% var(--cut-y), 100% 100%);
+    }
+    .wipeGuide {
+      display: block;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      z-index: 2;
+      color: #629266;
+      pointer-events: none;
+      animation: show-wipe-guide auto linear both;
+      animation-timeline: --room-transition;
+      animation-range: contain 14% contain 86%;
+    }
+    .wipeGuide::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 88px;
+      height: 88px;
+      transform: translate(-50%, -50%);
+      background: conic-gradient(from calc(90deg - var(--cut-angle)), currentColor 0deg var(--cut-angle), transparent var(--cut-angle));
+      mask-image: radial-gradient(circle, transparent 42px, #000 42px 43px, transparent 43px);
+    }
+  }
+}
+@supports (counter-reset: angle calc(45deg / 1deg)) {
+  .wipeGuide span {
+    position: absolute;
+    bottom: 25px;
+    left: 23px;
+    font-size: 10px;
+    counter-reset: angle calc(var(--cut-angle) / 1deg);
+  }
+  .wipeGuide span::after { content: counter(angle) '°'; }
+}
+/* Once the reveal finishes, fractional pixels at the stage edge should meet black. */
+@keyframes retire-study {
+  from { visibility: visible; }
+  to { visibility: hidden; }
+}
+@keyframes show-wipe-guide {
+  0%, 100% { opacity: 0; }
+  15%, 78% { opacity: 1; }
+}
+@supports (timeline-scope: --room-transition) {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 520px) and (min-width: 761px) {
+    .story { timeline-scope: --room-transition; }
+    .story::after {
+      animation: pinned-grid auto ease-in-out;
+      animation-timeline: --room-transition;
+    }
+  }
+}
+@keyframes pinned-grid {
+  from, to { background-position: var(--grid-rest); }
+  contain 0%, contain 100% {
+    background-position: 0 0, 0 var(--room-inset), 0 calc(50svh - 1px), 0 calc(100svh - var(--room-inset));
+  }
+}
+
+@keyframes rise-diagonal {
+  from { --cut-angle: 0deg; }
+  to { --cut-angle: 90deg; }
+}
+@media (max-width: 760px) {
+  .hero { min-height: 95svh; grid-template-rows: auto auto minmax(52svh, 1fr); }
+  .heroPhoto { grid-column: 1 / -1; grid-row: 3; }
+  .heroIndex { grid-column: 1 / -1; padding: 80px var(--pad) 0; }
+  .heroCopy { grid-column: 1 / -1; grid-row: 2; padding: 10px var(--pad) 12px; }
+  .hero h1 { grid-column: 1 / 4; grid-row: 3; align-self: end; font-size: clamp(36px, 10vw, 68px); }
+  .introduction { grid-template-columns: 1fr; }
+  .introduction > p { grid-column: 1; }
+  .room { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); padding-block: 60px 28px; min-height: min(590px, 90svh); }
+  .roomPhoto { grid-column: 1; }
+  .roomCopy, .room > .roomCopy { padding: 12px var(--pad) 16px; }
+  .block[data-layout="staggered"] .primaryPhoto { grid-column: 1 / 3; }
+  .block[data-layout="staggered"] .roomCopy { grid-column: 3 / 5; }
+  .block[data-layout="staggered"] .secondaryPhoto { grid-column: 3 / 5; grid-row: 2; margin-top: 0; }
+  .block[data-layout="pair"] .primaryPhoto { margin-left: 0; }
+  .block[data-layout="pair"] .secondaryPhoto { grid-column: 3 / 5; margin-top: 0; grid-row: 2; }
+  .block[data-layout="full"] .roomCopy {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    min-height: 0;
+    padding-block: clamp(22px, 6vw, 38px);
+  }
+  .block[data-layout="full"] .roomDetails { padding-top: 0; }
+  .block[data-layout="full"] .primaryPhoto { grid-row: 2; height: min(72svh, 120vw); }
+}
+
+.next {
+  position: relative;
+  display: grid;
+  align-content: start;
+  min-height: 100svh;
+  padding-top: 21svh;
+}
+.nextPhoto { position: absolute; inset: 0; overflow: clip; }
+.nextPhoto img { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(.77); }
+.nextPanel { z-index: 1; position: relative; margin-left: 50%; }
+.nextMeta {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  padding-inline: var(--pad);
+  margin: 0 0 clamp(12px, 2.4svh, 24px);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+.nextCard {
+  display: grid;
+  align-content: space-between;
+  gap: 26px;
+  padding: clamp(16px, 2.5svh, 24px) var(--pad);
+  min-height: 25svh;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+}
+.nextCopy { display: grid; grid-template-columns: 45% 55%; gap: 0; align-items: end; }
+.nextCopy p { margin: 0; max-width: 28ch; padding-right: 12px; line-height: 1.2; }
+.nextCopy h2 {
+  grid-column: 2;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  font-size: clamp(25px, 3.4vw, 54px);
+  line-height: .98;
+  font-weight: 500;
+  letter-spacing: -.055em;
+}
+.nextCard:hover h2, .nextCard:focus-visible h2 { text-decoration: underline; text-underline-offset: .13em; }
+.nextCard:focus-visible { outline: 2px solid var(--ink); outline-offset: -5px; }
+.openingCurtain, .closingCurtain {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  pointer-events: none;
+  background: #e8e8e8;
+}
+.closingCurtain { background: #0f0f0f; }
+@media (max-width: 760px) {
+  .next { padding-top: 24svh; }
+  .nextPanel { margin-left: 16%; }
+  .nextCopy { grid-template-columns: 1fr; gap: 16px; }
+  .nextCopy h2 { grid-column: 1; font-size: clamp(29px, 7.5vw, 48px); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero { view-timeline-name: --story-hero; }
+    .heroPhoto img {
+      animation: street-drift linear both;
+      animation-timeline: --story-hero;
+      animation-range: exit 0% exit 100%;
+    }
+    .introduction > *, .block:not([data-layout="full"]) .roomCopy, .nextPanel {
+      animation: reveal-copy linear both;
+      animation-timeline: view();
+      animation-range: entry 4% entry 76%;
+    }
+    .block:not([data-layout="full"]) .primaryPhoto, .secondaryPhoto {
+      animation: reveal-photo linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 72%;
+    }
+    .block:not([data-layout="full"]) .primaryPhoto img, .secondaryPhoto img {
+      animation: gallery-drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    .next { view-timeline-name: --next-project; }
+    .nextPhoto img {
+      animation: next-image-drift linear both;
+      animation-timeline: --next-project;
+      animation-range: entry 0% entry 100%;
+    }
+    .nextPanel:focus-within { animation: none; }
+  }
+}
+@keyframes street-drift {
+  from { transform: none; }
+  to { transform: scale(1.11) translateY(4%); }
+}
+@keyframes reveal-copy {
+  from { opacity: .15; transform: translateY(clamp(24px, 5svh, 54px)); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes reveal-photo {
+  from { clip-path: inset(16% 0 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes gallery-drift {
+  from { transform: scale(1.1) translateY(-4.5%); }
+  to { transform: scale(1.1) translateY(4.5%); }
+}
+@keyframes next-image-drift {
+  from { transform: scale(1.12) translateY(-4%); }
+  to { transform: scale(1) translateY(0); }
+}
